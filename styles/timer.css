@@ -1,0 +1,101 @@
+/* Panel Izquierdo (Temporizador) */
+.section-badge {
+    background-color: #e94560;
+    color: #fff;
+    padding: 20px 50px;
+    border-radius: 25px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    white-space: nowrap;
+    text-align: center;
+    width: 95%;
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+.main-activity {
+    font-size: 2.2rem;
+    color: #00fff5;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de relojes y botones alineado en altura */
+.timer-section-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.timers-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f3460;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    flex: 1;
+}
+
+.timer-display {
+    font-size: 4.5rem;
+    font-weight: bold;
+    font-family: monospace;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(0, 255, 245, 0.3);
+}
+
+.subphase-timer {
+    font-size: 1.3rem;
+    color: #f39c12;
+    margin-top: 10px;
+    font-family: monospace;
+}
+
+.timer-main-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.timer-main-controls button {
+    background-color: #e94560;
+    color: white;
+    border: none;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timer-main-controls button:hover:not(:disabled) {
+    background-color: #ff6b81;
+    transform: translateY(-2px);
+}
+
+.timer-main-controls button:disabled {
+    background-color: #555 !important;
+    color: #888 !important;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

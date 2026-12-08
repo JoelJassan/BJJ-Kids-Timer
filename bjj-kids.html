@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temporizador BJJ Infantil</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <!-- PANEL IZQUIERDO: TEMPORIZADOR Y CONTROL -->
+    <div class="left-panel">
+        <div class="section-badge" id="section-badge">Sección</div>
+        <div class="main-activity" id="main-activity">Actividad</div>
+
+        <!-- REJILLA DE TEMPORIZADORES Y BOTONES PRINCIPALES -->
+        <div class="timer-section-container">
+            <div class="timers-wrapper">
+                <div class="timer-display" id="total-timer">00:00</div>
+                <div class="subphase-timer" id="sub-timer">Subbloque: 00:00</div>
+            </div>
+            <div class="timer-main-controls">
+                <button id="btn-start" onclick="startTimer()">INICIO</button>
+                <button id="btn-pause" onclick="pauseTimer()" disabled>PAUSA</button>
+            </div>
+        </div>
+
+        <!-- CONTROLES Y NAVEGACIÓN ORGANIZADOS POR PARES -->
+        <div class="controls-container" style="flex-direction: column;">
+            <div style="display: flex; gap: 20px; width: 100%;">
+                <!-- GRUPO DE BLOQUES -->
+                <div class="control-group">
+                    <button id="btn-next-phase" onclick="manualNextPhase()">BLOQUE SIGUIENTE</button>
+                    <button id="btn-prev-phase" onclick="manualPrevPhase()">BLOQUE ANTERIOR</button>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="chk-auto-phase">
+                        <label for="chk-auto-phase">BLOQUE AUTOMÁTICO</label>
+                    </div>
+                </div>
+
+                <!-- GRUPO DE SUBBLOQUES -->
+                <div class="control-group">
+                    <button id="btn-next-subphase" onclick="manualNextSubphase()">SUBBLOQUE SIGUIENTE</button>
+                    <button id="btn-prev-subphase" onclick="manualPrevSubphase()">SUBBLOQUE ANTERIOR</button>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="chk-auto-subphase" checked>
+                        <label for="chk-auto-subphase">SUBBLOQUE AUTOMÁTICO</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÓN DE REINICIO QUE ABARCA TODO EL ANCHO -->
+            <button id="btn-reset" class="btn-reset-style" onclick="handleResetClick()">REINICIAR</button>
+        </div>
+    </div>
+
+    <!-- PANEL DERECHO: DETALLES DEL BLOQUE -->
+    <div class="right-panel">
+        <div class="phase-title" id="phase-title">Bloque Actual</div>
+        <div class="blocks-container" id="blocks-container">
+            <!-- Bloques generados dinámicamente -->
+        </div>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/routine.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/timer.js"></script>
+</body>
+
+</html>

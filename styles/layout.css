@@ -1,0 +1,20 @@
+/* Layout de dos columnas */
+.left-panel {
+    width: 45%;
+    background-color: #16213e;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    border-right: 2px solid #0f3460;
+}
+
+.right-panel {
+    width: 55%;
+    background-color: #0f3460;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}

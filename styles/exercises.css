@@ -1,0 +1,149 @@
+/* --- ESTILOS PARA EJERCICIOS E INPUTS NUMÉRICOS --- */
+.exercise-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 10px;
+}
+
+.exercise-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+/* Estado tildado: fondo verde transparente sin tachar el texto */
+.exercise-item.checked-item {
+    background-color: rgba(46, 204, 113, 0.15);
+    border-color: rgba(46, 204, 113, 0.4);
+}
+
+.exercise-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.exercise-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2ecc71;
+    cursor: pointer;
+}
+
+.exercise-timer-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.exercise-input-sec {
+    width: 60px;
+    background-color: #1a1a2e;
+    color: #00fff5;
+    border: 1px solid #00fff5;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-family: monospace;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.exercise-input-sec:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 255, 245, 0.5);
+}
+
+.unit-label {
+    font-size: 0.75rem;
+    color: #cccccc;
+}
+
+/* Botón para añadir subbloques */
+.btn-add-subphase {
+    background-color: #00fff5 !important;
+    color: #1a1a2e !important;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.btn-add-subphase:hover {
+    background-color: #70ffff !important;
+    transform: translateY(-2px);
+}
+
+/* Botón para eliminar subbloques */
+.btn-delete-subphase {
+    background-color: #e94560;
+    color: #ffffff;
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+.btn-delete-subphase:hover {
+    background-color: #ff6b81;
+}
+
+/* Campos editables de título y descripción en subbloques */
+.subphase-name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba(0, 255, 245, 0.5);
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: inherit;
+    width: 70%;
+    padding: 2px 4px;
+}
+
+.subphase-name-input:focus {
+    outline: none;
+    border-bottom-color: #00fff5;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.subphase-desc-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cccccc;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    margin-top: 5px;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.subphase-desc-input:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
