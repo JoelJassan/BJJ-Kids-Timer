@@ -17,8 +17,18 @@
         <!-- REJILLA DE TEMPORIZADORES Y BOTONES PRINCIPALES -->
         <div class="timer-section-container">
             <div class="timers-wrapper">
-                <div class="timer-display" id="total-timer">00:00</div>
-                <div class="subphase-timer" id="sub-timer">Subbloque: 00:00</div>
+                <div class="timer-metric class-timer-metric">
+                    <div class="timer-label">CLASE RESTANTE</div>
+                    <div class="class-timer-display" id="class-timer">00:00</div>
+                </div>
+                <div class="timer-metric">
+                    <div class="timer-label">BLOQUE RESTANTE</div>
+                    <div class="timer-display" id="total-timer">00:00</div>
+                </div>
+                <div class="timer-metric">
+                    <div class="timer-label">SUBBLOQUE RESTANTE</div>
+                    <div class="subphase-timer" id="sub-timer">00:00</div>
+                </div>
             </div>
             <div class="timer-main-controls">
                 <button id="btn-start" onclick="startTimer()">INICIO</button>
@@ -27,8 +37,8 @@
         </div>
 
         <!-- CONTROLES Y NAVEGACIÓN ORGANIZADOS POR PARES -->
-        <div class="controls-container" style="flex-direction: column;">
-            <div style="display: flex; gap: 20px; width: 100%;">
+        <div class="controls-container">
+            <div class="navigation-groups">
                 <!-- GRUPO DE BLOQUES -->
                 <div class="control-group">
                     <button id="btn-next-phase" onclick="manualNextPhase()">BLOQUE SIGUIENTE</button>
@@ -57,7 +67,11 @@
 
     <!-- PANEL DERECHO: DETALLES DEL BLOQUE -->
     <div class="right-panel">
-        <div class="phase-title" id="phase-title">Bloque Actual</div>
+        <div class="editor-toolbar">
+            <input class="phase-title-input" id="phase-title" aria-label="Nombre del bloque"
+                   onchange="updatePhaseName(this.value)">
+            <button class="btn-export" type="button" onclick="exportRoutine()">Descargar rutina TXT</button>
+        </div>
         <div class="blocks-container" id="blocks-container">
             <!-- Bloques generados dinámicamente -->
         </div>
@@ -67,6 +81,7 @@
     <script src="js/routine.js"></script>
     <script src="js/state.js"></script>
     <script src="js/editor.js"></script>
+    <script src="js/media.js"></script>
     <script src="js/timer.js"></script>
 </body>
 

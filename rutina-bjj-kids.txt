@@ -1,0 +1,35 @@
+RUTINA BJJ KIDS
+
+BLOQUE 1: Calentamiento
+  SUBBLOQUE 1.1: Inicio
+  Duración: 04:00
+  Descripción: - Trote suave;
+  - Piernas: rodillas al pecho y talones a la cola;
+  - Brazos: codos arriba y a los costados; circulos adelante y atras
+  SUBBLOQUE 1.2: Intensidad
+  Duración: 03:00
+  Descripción: Carrera;
+  
+  Piernas: rodillas al pecho y talones a la cola;
+  
+  Burpees en carrera
+    [ ] Nuevo ejercicio (00:01)
+
+BLOQUE 2: Técnica
+  SUBBLOQUE 2.1: Movilidad
+  Duración: 02:00
+    [x] Arco y Punta de pie (00:40)
+    [x] Rotación de tobillos (00:40)
+    [x] Cadera adelante y atras (00:40)
+    [ ] Circulos con las rodillas (00:40)
+    [ ] Nuevo ejercicio (00:00)
+  SUBBLOQUE 2.2: Estabilidad
+  Duración: 00:00
+  SUBBLOQUE 2.3: Animal Movements
+  Duración: 00:00
+  SUBBLOQUE 2.4: Bjj Movements
+  Duración: 00:00
+
+BLOQUE 3: Lucha
+
+BLOQUE 4: Nuevo bloque

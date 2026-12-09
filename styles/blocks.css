@@ -1,10 +1,38 @@
 /* Panel Derecho (Detalles y Bloques) */
-.phase-title {
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.phase-title-input {
+    flex: 1;
+    min-width: 0;
     font-size: 2rem;
     color: #00fff5;
-    margin-bottom: 25px;
+    background: transparent;
+    font-family: inherit;
+    font-weight: bold;
+    border: 0;
     border-bottom: 2px solid #16213e;
     padding-bottom: 10px;
+}
+
+.phase-title-input:focus {
+    outline: none;
+    border-bottom-color: #00fff5;
+}
+
+.btn-export {
+    flex: 0 0 auto;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #00fff5;
+    color: #1a1a2e;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .blocks-container {
@@ -42,22 +70,159 @@
     margin-bottom: 8px;
 }
 
-.subphase-name {
-    font-size: 1.2rem;
+.subphase-actions,
+.block-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.subphase-media {
+    position: relative;
+}
+
+.subphase-media-toggle {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(0, 255, 245, 0.55);
+    border-radius: 8px;
+    background: rgba(0, 255, 245, 0.08);
+    color: #00fff5;
+    font-size: 1.1rem;
     font-weight: bold;
+    cursor: pointer;
+}
+
+.subphase-media-toggle:hover {
+    background: #00fff5;
+    color: #16213e;
+}
+
+.subphase-media-menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 7px);
+    right: 0;
+    width: 220px;
+    padding: 8px;
+    border: 1px solid rgba(0, 255, 245, 0.35);
+    border-radius: 10px;
+    background: #142744;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.subphase-media-menu[hidden] {
+    display: none;
+}
+
+.subphase-media-option {
+    width: 100%;
+    min-height: 40px;
+    border: 0;
+    border-radius: 7px;
+    background: #24395c;
     color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: bold;
 }
 
-.subphase-time {
-    font-size: 0.9rem;
-    background-color: rgba(255, 255, 255, 0.1);
-    padding: 3px 8px;
-    border-radius: 4px;
-    color: #f39c12;
+.subphase-media-option:hover {
+    background: #315078;
 }
 
-.subphase-desc {
-    font-size: 0.95rem;
+.subphase-media-input {
+    display: none;
+}
+
+.subphase-media-preview {
+    width: 100%;
+    height: 120px;
+    margin-top: 7px;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #0b1628;
+}
+
+.subphase-media-preview img,
+.subphase-media-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.subphase-media-clear {
+    margin-top: 7px;
+    background: rgba(233, 69, 96, 0.18);
+    color: #ff8da0;
+}
+
+.subphase-duration-settings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 8px;
+}
+
+.forced-duration-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: #cccccc;
-    line-height: 1.4;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.forced-duration-toggle input {
+    accent-color: #00fff5;
+    cursor: pointer;
+}
+
+.subphase-total-time {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #00fff5;
+    font: bold 0.85rem monospace;
+    white-space: nowrap;
+}
+
+.editor-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.block-actions > * {
+    flex: 1;
+}
+
+.btn-delete-phase {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #e94560;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-delete-phase-confirm {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #d35400;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    animation: pulse 1s infinite;
 }

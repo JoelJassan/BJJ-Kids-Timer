@@ -1,10 +1,11 @@
 /* Panel Izquierdo (Temporizador) */
 .section-badge {
-    background-color: #e94560;
-    color: #fff;
-    padding: 20px 50px;
-    border-radius: 25px;
-    font-size: 1.8rem;
+    background-color: rgba(0, 255, 245, 0.08);
+    border: 1px solid rgba(0, 255, 245, 0.35);
+    color: #00fff5;
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-size: calc(1.8rem - 2pt);
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -17,8 +18,8 @@
 }
 
 .main-activity {
-    font-size: 2.2rem;
-    color: #00fff5;
+    font-size: calc(2.2rem - 2pt);
+    color: #ffffff;
     text-align: center;
     margin-bottom: 20px;
 }
@@ -28,9 +29,125 @@
     display: flex;
     align-items: stretch;
     justify-content: center;
-    gap: 25px;
-    margin: 20px 0;
+    gap: 14px;
+    margin: 12px 0;
     width: 100%;
+}
+
+.media-menu {
+    position: relative;
+    display: flex;
+    flex: 0 0 86px;
+}
+
+.media-menu-toggle {
+    width: 100%;
+    height: 100%;
+    min-height: 54px;
+    border: 1px solid rgba(0, 255, 245, 0.28);
+    border-radius: 14px;
+    background: #24395c;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.media-menu-toggle span:first-child {
+    color: #00fff5;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.media-menu-toggle-text {
+    font-size: 0.68rem;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+}
+
+.media-menu-toggle:hover,
+.media-menu-toggle[aria-expanded="true"] {
+    background: #315078;
+}
+
+.media-menu-panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 210px;
+    padding: 8px;
+    border: 1px solid rgba(0, 255, 245, 0.35);
+    border-radius: 10px;
+    background: #142744;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.media-menu-panel[hidden] {
+    display: none;
+}
+
+.media-menu-option {
+    width: 100%;
+    min-height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: #24395c;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.media-menu-option:hover:not(:disabled) {
+    background: #315078;
+}
+
+.media-menu-option + .media-menu-option {
+    margin-top: 6px;
+}
+
+.media-file-input {
+    display: none;
+}
+
+.media-clear-button:disabled {
+    color: #8491a8;
+    background: #202b40;
+    cursor: not-allowed;
+}
+
+.media-preview {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 12, 24, 0.96);
+    pointer-events: none;
+}
+
+.media-preview.visible {
+    display: flex;
+}
+
+.media-preview img,
+.media-preview video {
+    max-width: 100%;
+    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .timers-wrapper {
@@ -39,26 +156,52 @@
     justify-content: center;
     align-items: center;
     background-color: #0f3460;
-    padding: 20px 30px;
-    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 245, 0.16);
+    padding: 14px 20px;
+    border-radius: 14px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     flex: 1;
 }
 
+.timer-metric {
+    width: 100%;
+    text-align: center;
+}
+
+.timer-metric+.timer-metric {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+.timer-label {
+    color: #9fb3d1;
+    font-size: 0.68rem;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.class-timer-display {
+    color: #ffffff;
+    font-family: monospace;
+    font-size: calc(3rem - 2pt);
+    font-weight: bold;
+    line-height: 1.1;
+    text-shadow: 0 0 16px rgba(0, 255, 245, 0.25);
+}
+
 .timer-display {
-    font-size: 4.5rem;
+    font-size: calc(1.7rem - 2pt);
     font-weight: bold;
     font-family: monospace;
-    color: #ffffff;
+    color: #00fff5;
     margin: 0;
     line-height: 1;
-    text-shadow: 0 0 20px rgba(0, 255, 245, 0.3);
 }
 
 .subphase-timer {
-    font-size: 1.3rem;
-    color: #f39c12;
-    margin-top: 10px;
+    font-size: calc(1.1rem - 2pt);
+    color: #ffffff;
     font-family: monospace;
 }
 
@@ -71,13 +214,13 @@
 }
 
 .timer-main-controls button {
-    background-color: #e94560;
-    color: white;
-    border: none;
-    padding: 0;
-    font-size: 1.5rem;
+    background-color: #00fff5;
+    color: #16213e;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px;
+    font-size: calc(1.15rem - 2pt);
     font-weight: bold;
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -88,14 +231,85 @@
 }
 
 .timer-main-controls button:hover:not(:disabled) {
-    background-color: #ff6b81;
+    background-color: #70ffff;
     transform: translateY(-2px);
 }
 
+#btn-pause {
+    background-color: #24395c;
+    color: #ffffff;
+}
+
+#btn-pause:hover:not(:disabled) {
+    background-color: #315078;
+}
+
 .timer-main-controls button:disabled {
-    background-color: #555 !important;
-    color: #888 !important;
+    background-color: #202b40 !important;
+    color: #8491a8 !important;
     cursor: not-allowed;
     transform: none;
     box-shadow: none;
+}
+
+@media (max-height: 700px) {
+    .left-panel {
+        padding: 16px 20px;
+    }
+
+    .section-badge {
+        padding: 10px 18px;
+        margin-bottom: 0;
+        font-size: calc(1.5rem - 2pt);
+    }
+
+    .main-activity {
+        margin-bottom: 0;
+        font-size: calc(1.7rem - 2pt);
+    }
+
+    .timer-section-container {
+        gap: 10px;
+        margin: 6px 0;
+    }
+
+    .timers-wrapper {
+        padding: 8px 14px;
+    }
+
+    .timer-metric+.timer-metric {
+        margin-top: 4px;
+        padding-top: 4px;
+    }
+
+    .class-timer-display {
+        font-size: calc(2.4rem - 2pt);
+    }
+
+    .timer-display {
+        font-size: calc(1.4rem - 2pt);
+    }
+
+    .subphase-timer {
+        font-size: calc(0.95rem - 2pt);
+    }
+
+    .timer-main-controls button {
+        font-size: calc(1rem - 2pt);
+    }
+}
+
+.main-activity.description-activity {
+    width: 100%;
+    max-height: 35vh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    text-align: left;
+    padding: 8px;
+    border: 1px solid rgba(0, 255, 245, 0.18);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.16);
+    font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+    line-height: 1.4;
 }

@@ -1,27 +1,41 @@
 /* Contenedor principal de controles organizados en 2 columnas */
 .controls-container {
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    gap: 12px;
     width: 100%;
-    margin-top: 15px;
+    margin-top: 0;
+}
+
+.navigation-groups {
+    display: flex;
+    gap: 12px;
+    width: 100%;
 }
 
 .control-group {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid rgba(0, 255, 245, 0.16);
+    border-radius: 12px;
+    background: rgba(15, 52, 96, 0.72);
 }
 
 .control-group button {
-    border: none;
-    padding: 12px;
-    font-size: 0.95rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 8px;
+    font-size: calc(0.95rem - 2pt);
     font-weight: bold;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
     width: 100%;
+    min-height: 42px;
+    background: #24395c;
+    color: #ffffff;
 }
 
 /* Estilos dinámicos de estado para botones de navegación */
@@ -46,21 +60,21 @@
 }
 
 .btn-disabled {
-    background-color: #555 !important;
-    color: #888 !important;
+    background-color: #202b40 !important;
+    color: #8491a8 !important;
     cursor: not-allowed !important;
     transform: none !important;
 }
 
 .btn-reset-style {
-    margin-top: 10px !important;
+    margin-top: 0 !important;
     width: 100% !important;
-    padding: 10px 14px !important;
-    font-size: 0.85rem !important;
-    background-color: #333 !important;
+    padding: 11px 14px !important;
+    font-size: calc(0.85rem - 2pt) !important;
+    background-color: #24395c !important;
     color: #ffffff !important;
-    border-radius: 8px !important;
-    border: none;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -68,14 +82,14 @@
 }
 
 .btn-reset-style:hover {
-    background-color: #555 !important;
+    background-color: #315078 !important;
 }
 
 .btn-reset-confirm {
     margin-top: 10px !important;
     width: 100% !important;
     padding: 10px 14px !important;
-    font-size: 0.85rem !important;
+    font-size: calc(0.85rem - 2pt) !important;
     background-color: #d35400 !important;
     color: #ffffff !important;
     border-radius: 8px !important;
@@ -102,15 +116,12 @@
 
 /* Estilo para las casillas de verificación integradas */
 .checkbox-wrapper {
-    margin-top: 5px;
+    margin-top: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background-color: #333;
-    padding: 10px 14px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 4px 2px 0;
 }
 
 .checkbox-wrapper input {
@@ -121,9 +132,35 @@
 }
 
 .checkbox-wrapper label {
-    font-size: 0.85rem;
+    font-size: calc(0.85rem - 2pt);
     font-weight: bold;
     cursor: pointer;
     color: #ffffff;
     line-height: 1.2;
+}
+
+@media (max-height: 700px) {
+    .controls-container,
+    .navigation-groups {
+        gap: 8px;
+    }
+
+    .control-group {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .control-group button {
+        min-height: 34px;
+        padding: 6px 4px;
+        font-size: calc(0.85rem - 2pt);
+    }
+
+    .checkbox-wrapper label {
+        font-size: calc(0.75rem - 2pt);
+    }
+
+    .btn-reset-style {
+        padding: 8px 14px !important;
+    }
 }

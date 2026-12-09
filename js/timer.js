@@ -1,15 +1,22 @@
 function startTimer() {
     if (isRunning) return;
+    const startingPhaseIndex = currentPhaseIndex;
 
-    if (currentSubphaseIndex >= routine[currentPhaseIndex].subphases.length) {
-        if (currentPhaseIndex + 1 < routine.length) {
-            currentPhaseIndex++;
-            currentSubphaseIndex = 0;
-            loadCurrentState();
-        } else {
-            return;
-        }
-    } else if (timeRemainingSubphase === 0 && currentSubphaseIndex + 1 < routine[currentPhaseIndex].subphases.length) {
+    while (currentPhaseIndex < routine.length &&
+        (routine[currentPhaseIndex].subphases.length === 0 ||
+            currentSubphaseIndex >= routine[currentPhaseIndex].subphases.length)) {
+        currentPhaseIndex++;
+        currentSubphaseIndex = 0;
+    }
+
+    if (currentPhaseIndex >= routine.length) {
+        loadCurrentState();
+        return;
+    }
+
+    if (currentPhaseIndex !== startingPhaseIndex) loadCurrentState();
+
+    if (timeRemainingSubphase === 0 && currentSubphaseIndex + 1 < routine[currentPhaseIndex].subphases.length) {
         currentSubphaseIndex++;
         loadCurrentState();
     }
@@ -21,6 +28,7 @@ function startTimer() {
         if (timeRemainingSubphase > 0) {
             timeRemainingSubphase--;
             timeRemainingTotalPhase--;
+            timeRemainingClass = Math.max(0, timeRemainingClass - 1);
             updateDisplays();
         } else {
             const phase = routine[currentPhaseIndex];
@@ -35,6 +43,7 @@ function startTimer() {
                 } else {
                     clearInterval(timerInterval);
                     isRunning = false;
+                    document.getElementById('main-activity').classList.remove('description-activity');
                     document.getElementById('main-activity').innerText = "Subbloque completado. Pulsa 'INICIO'";
                     updateButtons();
                 }
@@ -51,6 +60,7 @@ function startTimer() {
                     loadCurrentState();
                     startTimer();
                 } else {
+                    document.getElementById('main-activity').classList.remove('description-activity');
                     document.getElementById('main-activity').innerText = "Bloque completado. Pulsa 'INICIO' o 'BLOQUE SIGUIENTE'";
                     updateButtons();
                 }
@@ -70,12 +80,16 @@ function manualPrevSubphase() {
     resetConfirmState();
     clearInterval(timerInterval);
     isRunning = false;
-    if (currentSubphaseIndex > 0) {
+    if (currentPhaseIndex >= routine.length) {
+        currentPhaseIndex = routine.length - 1;
+        currentSubphaseIndex = Math.max(0, routine[currentPhaseIndex].subphases.length - 1);
+        loadCurrentState();
+    } else if (currentSubphaseIndex > 0) {
         currentSubphaseIndex--;
         loadCurrentState();
     } else if (currentPhaseIndex > 0) {
         currentPhaseIndex--;
-        currentSubphaseIndex = routine[currentPhaseIndex].subphases.length - 1;
+        currentSubphaseIndex = Math.max(0, routine[currentPhaseIndex].subphases.length - 1);
         loadCurrentState();
     }
     updateButtons();
@@ -86,6 +100,7 @@ function manualNextSubphase() {
     clearInterval(timerInterval);
     isRunning = false;
     const phase = routine[currentPhaseIndex];
+    if (!phase) return;
     if (currentSubphaseIndex + 1 < phase.subphases.length) {
         currentSubphaseIndex++;
         loadCurrentState();
@@ -177,15 +192,15 @@ function updateButtons() {
     btnNextPhase.className = hasNextPhase ? 'btn-next-active' : 'btn-disabled';
 
     // 3. Estado y color del botón Subbloque Anterior
-    const hasPrevSubphase = !(currentPhaseIndex === 0 && currentSubphaseIndex === 0);
+    const currentPhase = routine[currentPhaseIndex];
+    const hasPrevSubphase = currentPhaseIndex > 0 || currentSubphaseIndex > 0;
     const btnPrevSub = document.getElementById('btn-prev-subphase');
     btnPrevSub.disabled = !hasPrevSubphase;
     btnPrevSub.className = hasPrevSubphase ? 'btn-prev-active' : 'btn-disabled';
 
     // 4. Estado y color del botón Subbloque Siguiente
-    const lastPhaseIndex = routine.length - 1;
-    const lastSubphaseIndex = routine[lastPhaseIndex].subphases.length - 1;
-    const hasNextSubphase = !(currentPhaseIndex === lastPhaseIndex && currentSubphaseIndex === lastSubphaseIndex);
+    const hasNextSubphase = currentPhaseIndex < routine.length - 1 ||
+        (currentPhase !== undefined && currentSubphaseIndex < currentPhase.subphases.length - 1);
     const btnNextSub = document.getElementById('btn-next-subphase');
     btnNextSub.disabled = !hasNextSubphase;
     btnNextSub.className = hasNextSubphase ? 'btn-next-active' : 'btn-disabled';
