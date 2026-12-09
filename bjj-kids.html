@@ -69,8 +69,21 @@
     <div class="right-panel">
         <div class="editor-toolbar">
             <input class="phase-title-input" id="phase-title" aria-label="Nombre del bloque"
-                   onchange="updatePhaseName(this.value)">
-            <button class="btn-export" type="button" onclick="exportRoutine()">Descargar rutina TXT</button>
+                   oninput="updatePhaseName(this.value)" onchange="finalizePhaseName(this)">
+            <label class="btn-import" for="routine-file-input" aria-label="Cargar rutina TXT"
+                   title="Cargar rutina TXT">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M4 17v3h16v-3M12 16V4m-5 5 5-5 5 5"></path>
+                </svg>
+            </label>
+            <input id="routine-file-input" class="routine-file-input" type="file"
+                   accept=".txt,text/plain" aria-label="Seleccionar archivo TXT de rutina">
+            <button class="btn-export" type="button" onclick="exportRoutine()"
+                    aria-label="Descargar rutina TXT" title="Descargar rutina TXT">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M4 17v3h16v-3M12 4v12m-5-5 5 5 5-5"></path>
+                </svg>
+            </button>
         </div>
         <div class="blocks-container" id="blocks-container">
             <!-- Bloques generados dinámicamente -->

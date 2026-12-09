@@ -225,11 +225,18 @@ function resetPhaseDeleteConfirmation() {
 }
 
 function updatePhaseName(newName) {
-    const name = newName.trim() || 'Bloque sin nombre';
-    routine[currentPhaseIndex].title = name;
-    routine[currentPhaseIndex].section = name;
-    document.getElementById('section-badge').innerText = name;
+    const phase = routine[currentPhaseIndex];
+    if (!phase) return;
+    phase.title = newName;
+    phase.section = newName;
+    document.getElementById('section-badge').innerText = newName;
     saveToLocalStorage();
+}
+
+function finalizePhaseName(input) {
+    const name = input.value.trim() || 'Bloque sin nombre';
+    input.value = name;
+    updatePhaseName(name);
 }
 
 function addSubphase() {
@@ -368,7 +375,11 @@ function exportRoutine() {
         phase.subphases.forEach((subphase, subIdx) => {
             updateSubphaseDuration(subphase);
             lines.push(`  SUBBLOQUE ${phaseIdx + 1}.${subIdx + 1}: ${subphase.name}`);
-            lines.push(`  Duración: ${formatTime(subphase.duration)}`);
+            if (Number.isFinite(subphase.forcedDuration)) {
+                lines.push(`  Tiempo forzado: ${formatTime(subphase.forcedDuration)}`);
+            } else {
+                lines.push(`  Duración: ${formatTime(subphase.duration)}`);
+            }
             if (subphase.desc) lines.push(`  Descripción: ${subphase.desc.replace(/<br\s*\/?>/gi, '\n').replace(/\n/g, '\n  ')}`);
             subphase.exercises.forEach(exercise => {
                 const included = exercise.included ? '[x]' : '[ ]';
@@ -386,3 +397,188 @@ function exportRoutine() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+function parseRoutineTime(value, lineNumber) {
+    const match = /^(\d+):([0-5]\d)$/.exec(value);
+    if (!match) {
+        throw new Error(`Tiempo inválido en la línea ${lineNumber}: "${value}". Usa el formato MM:SS.`);
+    }
+    return Number(match[1]) * 60 + Number(match[2]);
+}
+
+function parseRoutineText(text) {
+    const importedRoutine = [];
+    let currentPhase = null;
+    let currentSubphase = null;
+    let readingDescription = false;
+    let pendingDescriptionBreak = false;
+    const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
+
+    lines.forEach((line, index) => {
+        const lineNumber = index + 1;
+        if (!line.trim()) {
+            if (readingDescription && currentSubphase) pendingDescriptionBreak = true;
+            return;
+        }
+        if (line.trim() === 'RUTINA BJJ KIDS') {
+            readingDescription = false;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        let match = /^BLOQUE\s+\d+:\s*(.+)$/.exec(line);
+        if (match) {
+            currentPhase = { section: match[1].trim(), title: match[1].trim(), subphases: [] };
+            importedRoutine.push(currentPhase);
+            currentSubphase = null;
+            readingDescription = false;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        match = /^\s+SUBBLOQUE\s+[\d.]+:\s*(.+)$/.exec(line);
+        if (match) {
+            if (!currentPhase) throw new Error(`Subbloque sin bloque en la línea ${lineNumber}.`);
+            currentSubphase = {
+                name: match[1].trim(),
+                duration: 0,
+                desc: '',
+                forcedDuration: null,
+                forcedDurationUnit: 'sec',
+                exercises: []
+            };
+            currentPhase.subphases.push(currentSubphase);
+            readingDescription = false;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        match = /^\s+(Duración|Tiempo forzado):\s*(\d+:\d{2})$/.exec(line);
+        if (match) {
+            if (!currentSubphase) throw new Error(`Duración sin subbloque en la línea ${lineNumber}.`);
+            currentSubphase.importedDuration = parseRoutineTime(match[2], lineNumber);
+            currentSubphase.hasForcedDuration = match[1] === 'Tiempo forzado';
+            readingDescription = false;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        match = /^\s+Descripción:\s?(.*)$/.exec(line);
+        if (match) {
+            if (!currentSubphase) throw new Error(`Descripción sin subbloque en la línea ${lineNumber}.`);
+            currentSubphase.desc = match[1];
+            readingDescription = true;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        match = /^\s{4}\[([x ])\]\s*(.*?)\s+\((\d+:\d{2})\)$/.exec(line);
+        if (match) {
+            if (!currentSubphase) throw new Error(`Ejercicio sin subbloque en la línea ${lineNumber}.`);
+            currentSubphase.exercises.push({
+                name: match[2].trim() || 'Ejercicio sin nombre',
+                duration: parseRoutineTime(match[3], lineNumber),
+                included: match[1].toLowerCase() === 'x',
+                unit: 'sec'
+            });
+            readingDescription = false;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        match = /^  (?!  )(.+)$/.exec(line);
+        if (readingDescription && currentSubphase && match) {
+            const separator = currentSubphase.desc ?
+                (pendingDescriptionBreak ? '<br><br>' : '<br>') : '';
+            currentSubphase.desc += `${separator}${match[1]}`;
+            pendingDescriptionBreak = false;
+            return;
+        }
+
+        throw new Error(`Formato no reconocido en la línea ${lineNumber}.`);
+    });
+
+    if (importedRoutine.length === 0) {
+        throw new Error('El archivo no contiene bloques de rutina.');
+    }
+
+    importedRoutine.forEach(phase => {
+        phase.subphases.forEach(subphase => {
+            const declaredDuration = subphase.importedDuration;
+            const hasForcedDuration = subphase.hasForcedDuration;
+            delete subphase.importedDuration;
+            delete subphase.hasForcedDuration;
+
+            if (!Number.isFinite(declaredDuration)) {
+                throw new Error(`Falta la duración del subbloque "${subphase.name}".`);
+            }
+            if (hasForcedDuration) {
+                subphase.forcedDuration = declaredDuration;
+            } else {
+                const exerciseDuration = subphase.exercises.reduce((total, exercise) =>
+                    total + (exercise.included ? exercise.duration : 0), 0);
+                if (exerciseDuration !== declaredDuration) {
+                    subphase.forcedDuration = declaredDuration;
+                }
+            }
+            updateSubphaseDuration(subphase);
+        });
+    });
+
+    return importedRoutine;
+}
+
+function importRoutineFromFile(event) {
+    const input = event.target;
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith('.txt')) {
+        alert('Selecciona un archivo con extensión .txt.');
+        input.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onerror = () => {
+        alert('No se pudo leer el archivo seleccionado.');
+        input.value = '';
+    };
+    reader.onload = () => {
+        let importedRoutine;
+        try {
+            importedRoutine = parseRoutineText(String(reader.result || ''));
+        } catch (error) {
+            alert(`No se pudo cargar la rutina: ${error.message}`);
+            input.value = '';
+            return;
+        }
+
+        if (!window.confirm('Se reemplazará la rutina actual. Las imágenes y vídeos no se incluyen en archivos TXT. ¿Continuar?')) {
+            input.value = '';
+            return;
+        }
+
+        try {
+            localStorage.setItem(routineStorageKey, JSON.stringify(importedRoutine));
+        } catch (error) {
+            alert(`No se pudo guardar la rutina importada: ${error.message}`);
+            input.value = '';
+            return;
+        }
+
+        clearInterval(timerInterval);
+        isRunning = false;
+        resetConfirmState();
+        resetPhaseDeleteConfirmation();
+        routine.splice(0, routine.length, ...importedRoutine);
+        currentPhaseIndex = 0;
+        currentSubphaseIndex = 0;
+        loadCurrentState();
+        alert('Rutina cargada correctamente.');
+        input.value = '';
+    };
+    reader.readAsText(file);
+}
+
+document.getElementById('routine-file-input').addEventListener('change', importRoutineFromFile);

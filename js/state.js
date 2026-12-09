@@ -164,7 +164,7 @@ function loadCurrentState() {
     const phase = routine[currentPhaseIndex];
     phase.subphases.forEach(updateSubphaseDuration);
 
-    document.getElementById('section-badge').innerText = phase.section;
+    document.getElementById('section-badge').innerText = phase.title;
     document.getElementById('phase-title').value = phase.title;
 
     if (phase.subphases.length === 0) {

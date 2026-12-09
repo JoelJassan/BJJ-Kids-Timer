@@ -24,15 +24,58 @@
     border-bottom-color: #00fff5;
 }
 
+.btn-export,
+.btn-import {
+    display: inline-flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
 .btn-export {
-    flex: 0 0 auto;
-    padding: 10px 14px;
     border: 0;
-    border-radius: 6px;
     background: #00fff5;
     color: #1a1a2e;
-    font-weight: bold;
-    cursor: pointer;
+}
+
+.btn-import {
+    border: 1px solid rgba(0, 255, 245, 0.4);
+    background: #24395c;
+    color: #ffffff;
+}
+
+.btn-export:hover {
+    background: #70ffff;
+}
+
+.btn-import:hover {
+    background: #315078;
+}
+
+.btn-export:focus-visible,
+.btn-import:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.btn-export svg,
+.btn-import svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.routine-file-input {
+    display: none;
 }
 
 .blocks-container {
