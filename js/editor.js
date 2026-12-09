@@ -32,6 +32,8 @@ function renderBlocks() {
         block.className = 'subphase-block';
         if (idx === currentSubphaseIndex) block.classList.add('active');
         if (idx < currentSubphaseIndex) block.classList.add('completed');
+        block.setAttribute('ondragover', 'allowSubphaseDrop(event)');
+        block.setAttribute('ondrop', `dropSubphaseReorder(event, ${idx})`);
 
         const isForcedDuration = Number.isFinite(sub.forcedDuration);
         const forcedDurationUnit = sub.forcedDurationUnit === 'min' ? 'min' : 'sec';
@@ -107,9 +109,27 @@ function renderBlocks() {
 
         block.innerHTML = `
             <div class="subphase-header">
-                <input type="text" class="subphase-name-input" value="${escapeHtml(sub.name)}"
-                       aria-label="Nombre del subbloque"
-                       onchange="updateSubphaseName(${idx}, this.value)">
+                <div class="subphase-title-group">
+                    <button class="subphase-drag-handle" type="button" draggable="true"
+                            data-subphase-handle="${idx}"
+                            aria-label="Reordenar subbloque ${escapeHtml(sub.name)}"
+                            title="Arrastrar para reordenar"
+                            ondragstart="startSubphaseReorder(event, ${idx})"
+                            ondragend="endSubphaseReorder(event)"
+                            onkeydown="reorderSubphaseByKeyboard(event, ${idx})">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <circle cx="9" cy="5" r="1.5"></circle>
+                            <circle cx="15" cy="5" r="1.5"></circle>
+                            <circle cx="9" cy="12" r="1.5"></circle>
+                            <circle cx="15" cy="12" r="1.5"></circle>
+                            <circle cx="9" cy="19" r="1.5"></circle>
+                            <circle cx="15" cy="19" r="1.5"></circle>
+                        </svg>
+                    </button>
+                    <input type="text" class="subphase-name-input" value="${escapeHtml(sub.name)}"
+                           aria-label="Nombre del subbloque"
+                           onchange="updateSubphaseName(${idx}, this.value)">
+                </div>
                 <div class="subphase-actions">
                     <span class="subphase-total-time" title="${isForcedDuration ? 'Tiempo forzado' : 'Suma de los ejercicios tildados'}">
                         ${Number(sub.duration) || 0} seg · ${formatTime(sub.duration)}
@@ -295,6 +315,70 @@ function deleteSubphase(subIdx) {
     loadCurrentState();
 }
 
+function moveSubphase(fromIndex, toIndex) {
+    const phase = routine[currentPhaseIndex];
+    if (!phase || fromIndex < 0 || fromIndex >= phase.subphases.length ||
+        toIndex < 0 || toIndex >= phase.subphases.length || fromIndex === toIndex) {
+        return false;
+    }
+
+    const [subphase] = phase.subphases.splice(fromIndex, 1);
+    phase.subphases.splice(toIndex, 0, subphase);
+
+    if (currentSubphaseIndex === fromIndex) {
+        currentSubphaseIndex = toIndex;
+    } else if (fromIndex < currentSubphaseIndex && currentSubphaseIndex <= toIndex) {
+        currentSubphaseIndex--;
+    } else if (toIndex <= currentSubphaseIndex && currentSubphaseIndex < fromIndex) {
+        currentSubphaseIndex++;
+    }
+
+    saveEditorChanges(false);
+    updateButtons();
+    return true;
+}
+
+function startSubphaseReorder(event, subIdx) {
+    if (!event.dataTransfer) return;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', String(subIdx));
+    event.currentTarget.closest('.subphase-block').classList.add('subphase-dragging');
+}
+
+function allowSubphaseDrop(event) {
+    if (!event.dataTransfer) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll('.subphase-drop-target').forEach(block =>
+        block.classList.remove('subphase-drop-target'));
+    event.currentTarget.classList.add('subphase-drop-target');
+}
+
+function dropSubphaseReorder(event, targetIndex) {
+    event.preventDefault();
+    const sourceIndex = Number(event.dataTransfer && event.dataTransfer.getData('text/plain'));
+    if (!Number.isInteger(sourceIndex)) return;
+    endSubphaseReorder();
+    moveSubphase(sourceIndex, targetIndex);
+}
+
+function endSubphaseReorder() {
+    document.querySelectorAll('.subphase-dragging, .subphase-drop-target').forEach(block => {
+        block.classList.remove('subphase-dragging', 'subphase-drop-target');
+    });
+}
+
+function reorderSubphaseByKeyboard(event, subIdx) {
+    const offset = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+    if (!offset) return;
+    event.preventDefault();
+
+    const targetIndex = subIdx + offset;
+    if (moveSubphase(subIdx, targetIndex)) {
+        document.querySelector(`[data-subphase-handle="${targetIndex}"]`)?.focus();
+    }
+}
+
 function updateSubphaseName(subIdx, newName) {
     routine[currentPhaseIndex].subphases[subIdx].name = newName.trim() || 'Subbloque sin nombre';
     saveEditorChanges(false);
@@ -367,6 +451,7 @@ function startExerciseReorder(event, subIdx, exerciseIdx) {
 function allowExerciseDrop(event) {
     if (!event.dataTransfer) return;
     event.preventDefault();
+    event.stopPropagation();
     event.dataTransfer.dropEffect = 'move';
     document.querySelectorAll('.exercise-drop-target').forEach(row =>
         row.classList.remove('exercise-drop-target'));
@@ -375,6 +460,7 @@ function allowExerciseDrop(event) {
 
 function dropExerciseReorder(event, subIdx, targetIndex) {
     event.preventDefault();
+    event.stopPropagation();
     const payload = /^(\d+):(\d+)$/.exec(event.dataTransfer && event.dataTransfer.getData('text/plain'));
     if (!payload || Number(payload[1]) !== subIdx) return;
     endExerciseReorder(event);

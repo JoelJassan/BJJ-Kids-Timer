@@ -101,6 +101,15 @@
     transform: scale(1.02);
 }
 
+.subphase-block.subphase-dragging {
+    opacity: 0.45;
+}
+
+.subphase-block.subphase-drop-target {
+    outline: 2px solid #00fff5;
+    outline-offset: 2px;
+}
+
 .subphase-block.completed {
     opacity: 0.4;
     border-left-color: #2ecc71;
@@ -110,7 +119,52 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     margin-bottom: 8px;
+}
+
+.subphase-title-group {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.subphase-drag-handle {
+    display: flex;
+    flex: 0 0 24px;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 30px;
+    padding: 2px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #9fb3d1;
+    cursor: grab;
+    touch-action: none;
+}
+
+.subphase-drag-handle:active {
+    cursor: grabbing;
+}
+
+.subphase-drag-handle:hover,
+.subphase-drag-handle:focus-visible {
+    color: #00fff5;
+    background: rgba(0, 255, 245, 0.1);
+}
+
+.subphase-drag-handle:focus-visible {
+    outline: 1px solid #00fff5;
+}
+
+.subphase-drag-handle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
 }
 
 .subphase-actions,
