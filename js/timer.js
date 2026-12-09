@@ -29,6 +29,10 @@ function startTimer() {
             timeRemainingSubphase--;
             timeRemainingTotalPhase--;
             timeRemainingClass = Math.max(0, timeRemainingClass - 1);
+            const subphase = routine[currentPhaseIndex].subphases[currentSubphaseIndex];
+            if (hasExerciseEndedAt(subphase, subphase.duration - timeRemainingSubphase)) {
+                soundExerciseEnd();
+            }
             updateDisplays();
         } else {
             const phase = routine[currentPhaseIndex];
@@ -36,7 +40,9 @@ function startTimer() {
             const autoPhase = document.getElementById('chk-auto-phase').checked;
 
             if (currentSubphaseIndex + 1 < phase.subphases.length) {
-                soundSubphaseEnd();
+                if (!subphaseHasTimedExercises(phase.subphases[currentSubphaseIndex])) {
+                    soundSubphaseEnd();
+                }
                 if (autoSubphase) {
                     currentSubphaseIndex++;
                     loadCurrentState();

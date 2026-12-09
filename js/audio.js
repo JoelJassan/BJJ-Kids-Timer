@@ -24,6 +24,11 @@ function soundSubphaseEnd() {
     playBeep(3000, 0.4);
 }
 
+function soundExerciseEnd() {
+    playBeep(1200, 0.12, 'sine');
+    setTimeout(() => playBeep(1200, 0.12, 'sine'), 180);
+}
+
 // Pitido largo para Bloque completo
 function soundPhaseEnd() {
     playBeep(3000, 1.0);

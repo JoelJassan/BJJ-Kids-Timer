@@ -117,6 +117,27 @@ function getCurrentExerciseName(subphase, elapsedSeconds) {
     return timedExercises[timedExercises.length - 1].name;
 }
 
+function hasExerciseEndedAt(subphase, elapsedSeconds) {
+    if (Number.isFinite(subphase.forcedDuration)) return false;
+
+    let elapsed = 0;
+    for (const exercise of subphase.exercises) {
+        if (!exercise.included) continue;
+        const duration = Math.max(0, Number.parseInt(exercise.duration, 10) || 0);
+        if (duration === 0) continue;
+        elapsed += duration;
+        if (elapsed === elapsedSeconds) return true;
+        if (elapsed > elapsedSeconds) return false;
+    }
+    return false;
+}
+
+function subphaseHasTimedExercises(subphase) {
+    return !Number.isFinite(subphase.forcedDuration) &&
+        subphase.exercises.some(exercise =>
+            exercise.included && (Number.parseInt(exercise.duration, 10) || 0) > 0);
+}
+
 function calculateRemainingPhaseTime() {
     const currentPhase = routine[currentPhaseIndex];
     if (!currentPhase || currentPhase.subphases.length === 0) return 0;
