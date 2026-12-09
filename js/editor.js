@@ -36,7 +36,25 @@ function renderBlocks() {
         const isForcedDuration = Number.isFinite(sub.forcedDuration);
         const forcedDurationUnit = sub.forcedDurationUnit === 'min' ? 'min' : 'sec';
         const exercisesHTML = isForcedDuration ? '' : sub.exercises.map((exercise, exerciseIdx) => `
-            <div class="exercise-item ${exercise.included ? 'included-item' : ''}">
+            <div class="exercise-item ${exercise.included ? 'included-item' : ''}"
+                 ondragover="allowExerciseDrop(event)"
+                 ondrop="dropExerciseReorder(event, ${idx}, ${exerciseIdx})">
+                <button class="exercise-drag-handle" type="button" draggable="true"
+                        data-exercise-handle="${idx}-${exerciseIdx}"
+                        aria-label="Reordenar ${escapeHtml(exercise.name)}"
+                        title="Arrastrar para reordenar"
+                        ondragstart="startExerciseReorder(event, ${idx}, ${exerciseIdx})"
+                        ondragend="endExerciseReorder(event)"
+                        onkeydown="reorderExerciseByKeyboard(event, ${idx}, ${exerciseIdx})">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="9" cy="5" r="1.5"></circle>
+                        <circle cx="15" cy="5" r="1.5"></circle>
+                        <circle cx="9" cy="12" r="1.5"></circle>
+                        <circle cx="15" cy="12" r="1.5"></circle>
+                        <circle cx="9" cy="19" r="1.5"></circle>
+                        <circle cx="15" cy="19" r="1.5"></circle>
+                    </svg>
+                </button>
                 <label class="exercise-label">
                     <input type="checkbox" ${exercise.included ? 'checked' : ''}
                            aria-label="Incluir ${escapeHtml(exercise.name)} en el tiempo del subbloque"
@@ -324,6 +342,60 @@ function deleteExercise(subIdx, exerciseIdx) {
     const subphase = routine[currentPhaseIndex].subphases[subIdx];
     subphase.exercises.splice(exerciseIdx, 1);
     saveEditorChanges(subIdx === currentSubphaseIndex);
+}
+
+function moveExercise(subIdx, fromIndex, toIndex) {
+    const subphase = routine[currentPhaseIndex] && routine[currentPhaseIndex].subphases[subIdx];
+    if (!subphase || fromIndex < 0 || fromIndex >= subphase.exercises.length ||
+        toIndex < 0 || toIndex >= subphase.exercises.length || fromIndex === toIndex) {
+        return false;
+    }
+
+    const [exercise] = subphase.exercises.splice(fromIndex, 1);
+    subphase.exercises.splice(toIndex, 0, exercise);
+    saveEditorChanges(false);
+    return true;
+}
+
+function startExerciseReorder(event, subIdx, exerciseIdx) {
+    if (!event.dataTransfer) return;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', `${subIdx}:${exerciseIdx}`);
+    event.currentTarget.closest('.exercise-item').classList.add('exercise-dragging');
+}
+
+function allowExerciseDrop(event) {
+    if (!event.dataTransfer) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    document.querySelectorAll('.exercise-drop-target').forEach(row =>
+        row.classList.remove('exercise-drop-target'));
+    event.currentTarget.classList.add('exercise-drop-target');
+}
+
+function dropExerciseReorder(event, subIdx, targetIndex) {
+    event.preventDefault();
+    const payload = /^(\d+):(\d+)$/.exec(event.dataTransfer && event.dataTransfer.getData('text/plain'));
+    if (!payload || Number(payload[1]) !== subIdx) return;
+    endExerciseReorder(event);
+    moveExercise(subIdx, Number(payload[2]), targetIndex);
+}
+
+function endExerciseReorder() {
+    document.querySelectorAll('.exercise-dragging, .exercise-drop-target').forEach(row => {
+        row.classList.remove('exercise-dragging', 'exercise-drop-target');
+    });
+}
+
+function reorderExerciseByKeyboard(event, subIdx, exerciseIdx) {
+    const offset = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : 0;
+    if (!offset) return;
+    event.preventDefault();
+
+    const targetIndex = exerciseIdx + offset;
+    if (moveExercise(subIdx, exerciseIdx, targetIndex)) {
+        document.querySelector(`[data-exercise-handle="${subIdx}-${targetIndex}"]`)?.focus();
+    }
 }
 
 function updateExerciseName(subIdx, exerciseIdx, name) {
