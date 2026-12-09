@@ -124,6 +124,10 @@
     padding: 4px 2px 0;
 }
 
+.checkbox-wrapper.exercise-beep-checkbox {
+    margin-top: 0;
+}
+
 .checkbox-wrapper input {
     width: 18px;
     height: 18px;

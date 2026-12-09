@@ -30,7 +30,9 @@ function startTimer() {
             timeRemainingTotalPhase--;
             timeRemainingClass = Math.max(0, timeRemainingClass - 1);
             const subphase = routine[currentPhaseIndex].subphases[currentSubphaseIndex];
-            if (hasExerciseEndedAt(subphase, subphase.duration - timeRemainingSubphase)) {
+            const exerciseBeepEnabled = document.getElementById('chk-exercise-beep').checked;
+            if (exerciseBeepEnabled &&
+                hasExerciseEndedAt(subphase, subphase.duration - timeRemainingSubphase)) {
                 soundExerciseEnd();
             }
             updateDisplays();
@@ -40,7 +42,9 @@ function startTimer() {
             const autoPhase = document.getElementById('chk-auto-phase').checked;
 
             if (currentSubphaseIndex + 1 < phase.subphases.length) {
-                if (!subphaseHasTimedExercises(phase.subphases[currentSubphaseIndex])) {
+                const exerciseBeepEnabled = document.getElementById('chk-exercise-beep').checked;
+                if (!exerciseBeepEnabled ||
+                    !subphaseHasTimedExercises(phase.subphases[currentSubphaseIndex])) {
                     soundSubphaseEnd();
                 }
                 if (autoSubphase) {
