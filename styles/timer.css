@@ -166,7 +166,7 @@
 .class-timer-display {
     color: #ffffff;
     font-family: monospace;
-    font-size: calc(3rem - 2pt);
+    font-size: calc(1.7rem - 2pt);
     font-weight: bold;
     line-height: 1.1;
     text-shadow: 0 0 16px rgba(0, 255, 245, 0.25);
@@ -176,15 +176,18 @@
     font-size: calc(1.7rem - 2pt);
     font-weight: bold;
     font-family: monospace;
-    color: #00fff5;
+    color: #ffffff;
     margin: 0;
     line-height: 1;
 }
 
 .subphase-timer {
-    font-size: calc(1.1rem - 2pt);
-    color: #ffffff;
+    color: #00fff5;
     font-family: monospace;
+    font-size: calc(3rem - 2pt);
+    font-weight: bold;
+    line-height: 1.1;
+    text-shadow: 0 0 16px rgba(0, 255, 245, 0.25);
 }
 
 .timer-main-controls {
@@ -263,16 +266,16 @@
         padding-top: 4px;
     }
 
-    .class-timer-display {
-        font-size: calc(2.4rem - 2pt);
-    }
-
     .timer-display {
         font-size: calc(1.4rem - 2pt);
     }
 
+    .class-timer-display {
+        font-size: calc(1.4rem - 2pt);
+    }
+
     .subphase-timer {
-        font-size: calc(0.95rem - 2pt);
+        font-size: calc(2.4rem - 2pt);
     }
 
     .timer-main-controls button {
