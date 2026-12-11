@@ -1,9 +1,9 @@
-/* Panel Derecho (Detalles y Bloques) */
-.editor-toolbar {
+/* Controles de rutina en el panel izquierdo */
+.routine-toolbar {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    flex: 0 0 auto;
+    gap: 6px;
 }
 
 .phase-title-input {
@@ -53,6 +53,16 @@
 }
 
 #btn-prev-phase.btn-prev-active:hover {
+    background-color: #70ffff !important;
+    transform: translateY(-2px);
+}
+
+#btn-prev-subphase.btn-prev-active {
+    background-color: #00fff5 !important;
+    color: #1a1a2e !important;
+}
+
+#btn-prev-subphase.btn-prev-active:hover {
     background-color: #70ffff !important;
     transform: translateY(-2px);
 }
@@ -129,6 +139,10 @@
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+.subphase-carousel-spacer {
+    flex: 0 0 100%;
 }
 
 .subphase-block {

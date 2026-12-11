@@ -8,10 +8,35 @@ function escapeHtml(value) {
     })[character]);
 }
 
+let lastRenderedSubphasePosition = null;
+
+function scrollSubphaseCarousel(container, subphaseIndex) {
+    const subphaseBlocks = container.querySelectorAll('.subphase-block');
+    const targetIndex = Math.min(subphaseIndex, subphaseBlocks.length - 1);
+    const target = subphaseBlocks[targetIndex];
+    if (!target) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const targetScrollTop = container.scrollTop + targetRect.top - containerRect.top - container.clientTop;
+    const maxScrollTop = container.scrollHeight - container.clientHeight;
+    const scrollTop = Math.max(0, Math.min(targetScrollTop, maxScrollTop));
+    if (Math.abs(container.scrollTop - scrollTop) < 1) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        container.scrollTop = scrollTop;
+    } else {
+        container.scrollTo({ top: scrollTop, behavior: 'smooth' });
+    }
+}
+
 function renderBlocks() {
     const phase = routine[currentPhaseIndex];
     const container = document.getElementById('blocks-container');
+    const panel = container.parentElement;
     const titleInput = document.getElementById('phase-title');
+    const previousActions = panel.querySelector('.editor-actions');
+    if (previousActions) previousActions.remove();
     container.innerHTML = '';
 
     if (!phase) {
@@ -188,7 +213,20 @@ function renderBlocks() {
             </button>
         </div>
     `;
-    container.appendChild(actions);
+    panel.appendChild(actions);
+
+    if (phase.subphases.length > 0) {
+        const spacer = document.createElement('div');
+        spacer.className = 'subphase-carousel-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        container.appendChild(spacer);
+    }
+
+    const position = `${currentPhaseIndex}:${currentSubphaseIndex}`;
+    if (lastRenderedSubphasePosition !== null && lastRenderedSubphasePosition !== position) {
+        scrollSubphaseCarousel(container, currentSubphaseIndex);
+    }
+    lastRenderedSubphasePosition = position;
 }
 
 let isPhaseDeletePending = false;

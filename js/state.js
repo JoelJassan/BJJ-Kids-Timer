@@ -175,6 +175,8 @@ function loadCurrentState() {
         document.getElementById('sub-timer').innerText = "";
         document.getElementById('phase-title').value = "Buen trabajo";
         document.getElementById('blocks-container').innerHTML = "<p>Sesión completada con éxito.</p>";
+        const editorActions = document.querySelector('.right-panel .editor-actions');
+        if (editorActions) editorActions.remove();
         clearInterval(timerInterval);
         isRunning = false;
         updateButtons();

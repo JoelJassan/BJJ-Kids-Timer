@@ -294,3 +294,20 @@
     font-size: clamp(0.9rem, 1.3vw, 1.1rem);
     line-height: 1.4;
 }
+
+.activity-navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.activity-navigation .main-activity {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+
+.subphase-navigation-buttons {
+    flex-basis: 96px;
+}

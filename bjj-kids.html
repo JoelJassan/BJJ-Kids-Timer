@@ -12,6 +12,22 @@
     <!-- PANEL IZQUIERDO: TEMPORIZADOR Y CONTROL -->
     <div class="left-panel">
         <div class="phase-header">
+            <div class="routine-toolbar">
+                <label class="btn-import" for="routine-file-input" aria-label="Cargar rutina TXT"
+                       title="Cargar rutina TXT">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M4 17v3h16v-3M12 16V4m-5 5 5-5 5 5"></path>
+                    </svg>
+                </label>
+                <input id="routine-file-input" class="routine-file-input" type="file"
+                       accept=".txt,text/plain" aria-label="Seleccionar archivo TXT de rutina">
+                <button class="btn-export" type="button" onclick="exportRoutine()"
+                        aria-label="Descargar rutina TXT" title="Descargar rutina TXT">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M4 17v3h16v-3M12 4v12m-5-5 5 5 5-5"></path>
+                    </svg>
+                </button>
+            </div>
             <input class="phase-title-input" id="phase-title" aria-label="Nombre del bloque"
                    oninput="updatePhaseName(this.value)" onchange="finalizePhaseName(this)">
             <div class="phase-navigation-buttons">
@@ -25,7 +41,19 @@
                 </button>
             </div>
         </div>
-        <div class="main-activity" id="main-activity">Actividad</div>
+        <div class="activity-navigation">
+            <div class="main-activity" id="main-activity">Actividad</div>
+            <div class="phase-navigation-buttons subphase-navigation-buttons">
+                <button id="btn-prev-subphase" type="button" onclick="manualPrevSubphase()">
+                    <span>ANTERIOR</span>
+                    <span class="phase-navigation-arrow phase-navigation-arrow-up" aria-hidden="true">&lt;</span>
+                </button>
+                <button id="btn-next-subphase" type="button" onclick="manualNextSubphase()">
+                    <span>SIGUIENTE</span>
+                    <span class="phase-navigation-arrow phase-navigation-arrow-down" aria-hidden="true">&lt;</span>
+                </button>
+            </div>
+        </div>
 
         <!-- REJILLA DE TEMPORIZADORES Y BOTONES PRINCIPALES -->
         <div class="timer-section-container">
@@ -49,15 +77,8 @@
             </div>
         </div>
 
-        <!-- CONTROLES Y NAVEGACIÓN ORGANIZADOS POR PARES -->
+        <!-- OPCIONES DE AUTOMATIZACIÓN -->
         <div class="controls-container">
-            <div class="navigation-groups">
-                <div class="control-group">
-                    <button id="btn-next-subphase" onclick="manualNextSubphase()">SUBBLOQUE SIGUIENTE</button>
-                    <button id="btn-prev-subphase" onclick="manualPrevSubphase()">SUBBLOQUE ANTERIOR</button>
-                </div>
-            </div>
-
             <fieldset class="automation-options">
                 <legend>Automatización</legend>
                 <div class="automation-checkboxes">
@@ -83,22 +104,6 @@
 
     <!-- PANEL DERECHO: DETALLES DEL BLOQUE -->
     <div class="right-panel">
-        <div class="editor-toolbar">
-            <label class="btn-import" for="routine-file-input" aria-label="Cargar rutina TXT"
-                   title="Cargar rutina TXT">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M4 17v3h16v-3M12 16V4m-5 5 5-5 5 5"></path>
-                </svg>
-            </label>
-            <input id="routine-file-input" class="routine-file-input" type="file"
-                   accept=".txt,text/plain" aria-label="Seleccionar archivo TXT de rutina">
-            <button class="btn-export" type="button" onclick="exportRoutine()"
-                    aria-label="Descargar rutina TXT" title="Descargar rutina TXT">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M4 17v3h16v-3M12 4v12m-5-5 5 5 5-5"></path>
-                </svg>
-            </button>
-        </div>
         <div class="blocks-container" id="blocks-container">
             <!-- Bloques generados dinámicamente -->
         </div>

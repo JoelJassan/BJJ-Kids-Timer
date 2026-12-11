@@ -21,7 +21,15 @@
     width: 55%;
     background-color: #0f3460;
     padding: 30px;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
+}
+
+.blocks-container {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
