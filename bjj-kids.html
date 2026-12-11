@@ -25,20 +25,6 @@
                 </button>
             </div>
         </div>
-        <div class="activity-navigation">
-            <div class="main-activity" id="main-activity">Actividad</div>
-            <div class="phase-navigation-buttons subphase-navigation-buttons">
-                <button id="btn-prev-subphase" type="button" onclick="manualPrevSubphase()">
-                    <span>ANTERIOR</span>
-                    <span class="phase-navigation-arrow phase-navigation-arrow-up" aria-hidden="true">&lt;</span>
-                </button>
-                <button id="btn-next-subphase" type="button" onclick="manualNextSubphase()">
-                    <span>SIGUIENTE</span>
-                    <span class="phase-navigation-arrow phase-navigation-arrow-down" aria-hidden="true">&lt;</span>
-                </button>
-            </div>
-        </div>
-
         <!-- REJILLA DE TEMPORIZADORES Y BOTONES PRINCIPALES -->
         <div class="timer-section-container">
             <div class="timers-wrapper">
@@ -58,6 +44,20 @@
             <div class="timer-main-controls">
                 <button id="btn-start" onclick="startTimer()">INICIO</button>
                 <button id="btn-pause" onclick="pauseTimer()" disabled>PAUSA</button>
+            </div>
+        </div>
+
+        <div class="activity-navigation">
+            <div class="main-activity" id="main-activity">Actividad</div>
+            <div class="phase-navigation-buttons subphase-navigation-buttons">
+                <button id="btn-prev-subphase" type="button" onclick="manualPrevSubphase()">
+                    <span>ANTERIOR</span>
+                    <span class="phase-navigation-arrow phase-navigation-arrow-up" aria-hidden="true">&lt;</span>
+                </button>
+                <button id="btn-next-subphase" type="button" onclick="manualNextSubphase()">
+                    <span>SIGUIENTE</span>
+                    <span class="phase-navigation-arrow phase-navigation-arrow-down" aria-hidden="true">&lt;</span>
+                </button>
             </div>
         </div>
 
