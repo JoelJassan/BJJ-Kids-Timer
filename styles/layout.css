@@ -18,6 +18,10 @@
     width: 100%;
 }
 
+.left-panel > .controls-container {
+    margin-top: auto;
+}
+
 .right-panel {
     width: 55%;
     background-color: #0f3460;
