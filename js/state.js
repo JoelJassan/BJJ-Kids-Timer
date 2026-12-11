@@ -91,17 +91,6 @@ function updateSubphaseDuration(subphase) {
         Math.round(subphase.forcedDuration) : exercisesDuration;
 }
 
-function getDurationValue(duration, unit) {
-    const value = (Number(duration) || 0) / (unit === 'min' ? 60 : 1);
-    return unit === 'min' ? Number(value.toFixed(2)) : value;
-}
-
-function getDurationInSeconds(value, unit) {
-    const numericValue = Number.parseFloat(value);
-    if (!Number.isFinite(numericValue) || numericValue < 0) return 0;
-    return Math.round(numericValue * (unit === 'min' ? 60 : 1));
-}
-
 function getCurrentExerciseName(subphase, elapsedSeconds) {
     const timedExercises = subphase.exercises.filter(exercise => exercise.included);
     if (timedExercises.length === 0) {

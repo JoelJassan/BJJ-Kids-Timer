@@ -46,7 +46,7 @@ En el panel de edición puedes:
 - Añadir, eliminar, renombrar y reordenar bloques y subbloques.
 - Añadir, eliminar, renombrar y reordenar ejercicios.
 - Incluir o excluir ejercicios del cálculo de tiempo.
-- Ajustar duraciones en segundos o minutos.
+- Ajustar subbloques y ejercicios en formato `MM:SS min` (de `00:00` a `99:59`). Tras introducir los dos dígitos de los minutos, el cursor pasa automáticamente a los segundos.
 - Asociar una imagen o un vídeo a un ejercicio.
 
 ## Importar y exportar

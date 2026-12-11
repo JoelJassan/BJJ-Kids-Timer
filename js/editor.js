@@ -8,6 +8,69 @@ function escapeHtml(value) {
     })[character]);
 }
 
+function renderDurationInput(duration, subphaseIndex, exerciseIndex, type, label) {
+    const seconds = Math.min(5999, Math.max(0, Math.round(Number(duration) || 0)));
+    const minutes = Math.floor(seconds / 60).toString().padStart(2, '0');
+    const remainingSeconds = (seconds % 60).toString().padStart(2, '0');
+
+    return `
+        <div class="exercise-timer-input-wrapper duration-input-wrapper"
+             onfocusout="commitDurationTimeInput(event, ${subphaseIndex}, ${exerciseIndex}, '${type}')">
+            <input type="text" class="duration-time-part" value="${minutes}" maxlength="2"
+                   inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+                   aria-label="Minutos de ${label}" aria-valuemin="0" aria-valuemax="99"
+                   onfocus="this.select()" oninput="handleDurationTimeInput(this, 'minutes')">
+            <span class="duration-time-separator" aria-hidden="true">:</span>
+            <input type="text" class="duration-time-part" value="${remainingSeconds}" maxlength="2"
+                   inputmode="numeric" pattern="[0-9]*" autocomplete="off"
+                   aria-label="Segundos de ${label}" aria-valuemin="0" aria-valuemax="59"
+                   onfocus="this.select()" oninput="handleDurationTimeInput(this, 'seconds')">
+            <span class="duration-time-unit">min</span>
+        </div>
+    `;
+}
+
+function handleDurationTimeInput(input, part) {
+    const digits = input.value.replace(/\D/g, '').slice(0, 2);
+    const maximum = part === 'minutes' ? 99 : 59;
+    input.value = digits.length === 2 ?
+        String(Math.min(Number(digits), maximum)).padStart(2, '0') : digits;
+
+    if (part === 'minutes' && digits.length === 2) {
+        const secondsInput = input.closest('.duration-input-wrapper')
+            .querySelector('[aria-label^="Segundos de"]');
+        secondsInput.focus();
+        secondsInput.select();
+    }
+}
+
+function commitDurationTimeInput(event, subphaseIndex, exerciseIndex, type) {
+    const wrapper = event.currentTarget;
+    if (wrapper.contains(event.relatedTarget)) return;
+
+    const parts = wrapper.querySelectorAll('.duration-time-part');
+    const minutesInput = parts[0];
+    const secondsInput = parts[1];
+    const minutes = normalizeDurationTimePart(minutesInput, 99);
+    const seconds = normalizeDurationTimePart(secondsInput, 59);
+    const duration = minutes * 60 + seconds;
+    const subphase = routine[currentPhaseIndex].subphases[subphaseIndex];
+
+    if (type === 'forced') {
+        subphase.forcedDuration = duration;
+    } else {
+        subphase.exercises[exerciseIndex].duration = duration;
+    }
+    saveEditorChanges(subphaseIndex === currentSubphaseIndex);
+}
+
+function normalizeDurationTimePart(input, maximum) {
+    const numericValue = Number.parseInt(input.value, 10);
+    const value = Number.isFinite(numericValue) ? Math.min(Math.max(numericValue, 0), maximum) : 0;
+    input.value = String(value).padStart(2, '0');
+    return value;
+}
+
 let lastRenderedSubphasePosition = null;
 
 function scrollSubphaseCarousel(container, subphaseIndex) {
@@ -61,7 +124,6 @@ function renderBlocks() {
         block.setAttribute('ondrop', `dropSubphaseReorder(event, ${idx})`);
 
         const isForcedDuration = Number.isFinite(sub.forcedDuration);
-        const forcedDurationUnit = sub.forcedDurationUnit === 'min' ? 'min' : 'sec';
         const exercisesHTML = isForcedDuration ? '' : sub.exercises.map((exercise, exerciseIdx) => `
             <div class="exercise-item ${exercise.included ? 'included-item' : ''}"
                  ondragover="allowExerciseDrop(event)"
@@ -91,17 +153,7 @@ function renderBlocks() {
                 <input type="text" class="exercise-name-input" value="${escapeHtml(exercise.name)}"
                        aria-label="Nombre del ejercicio"
                        onchange="updateExerciseName(${idx}, ${exerciseIdx}, this.value)">
-                <div class="exercise-timer-input-wrapper">
-                    <input type="number" class="exercise-input-sec"
-                           value="${getDurationValue(exercise.duration, exercise.unit)}"
-                           min="0" step="any" inputmode="decimal" aria-label="Duración del ejercicio"
-                           onchange="updateExerciseDuration(${idx}, ${exerciseIdx}, this.value)">
-                    <select class="duration-unit-input" aria-label="Unidad del ejercicio"
-                            onchange="updateExerciseUnit(${idx}, ${exerciseIdx}, this.value)">
-                        <option value="sec" ${exercise.unit !== 'min' ? 'selected' : ''}>seg</option>
-                        <option value="min" ${exercise.unit === 'min' ? 'selected' : ''}>min</option>
-                    </select>
-                </div>
+                ${renderDurationInput(exercise.duration, idx, exerciseIdx, 'exercise', 'ejercicio')}
                 <div class="exercise-media">
                     <button class="exercise-media-toggle" type="button"
                             aria-label="Imagen o vídeo del ejercicio"
@@ -157,7 +209,7 @@ function renderBlocks() {
                 </div>
                 <div class="subphase-actions">
                     <span class="subphase-total-time" title="${isForcedDuration ? 'Tiempo forzado' : 'Suma de los ejercicios tildados'}">
-                        ${Number(sub.duration) || 0} seg · ${formatTime(sub.duration)}
+                        ${formatTime(sub.duration)} min
                     </span>
                     <button class="btn-delete-subphase" type="button" aria-label="Eliminar subbloque"
                             onclick="deleteSubphase(${idx})">×</button>
@@ -171,17 +223,7 @@ function renderBlocks() {
                     Forzar tiempo
                 </label>
                 ${isForcedDuration ? `
-                    <div class="exercise-timer-input-wrapper">
-                        <input type="number" class="exercise-input-sec"
-                               value="${getDurationValue(sub.forcedDuration, forcedDurationUnit)}"
-                               min="0" step="any" inputmode="decimal" aria-label="Tiempo forzado del subbloque"
-                               onchange="updateForcedSubphaseDuration(${idx}, this.value)">
-                        <select class="duration-unit-input" aria-label="Unidad del tiempo forzado"
-                                onchange="updateForcedSubphaseUnit(${idx}, this.value)">
-                            <option value="sec" ${forcedDurationUnit === 'sec' ? 'selected' : ''}>seg</option>
-                            <option value="min" ${forcedDurationUnit === 'min' ? 'selected' : ''}>min</option>
-                        </select>
-                    </div>
+                    ${renderDurationInput(sub.forcedDuration, idx, -1, 'forced', 'subbloque')}
                 ` : ''}
             </div>
             ${isForcedDuration ? `
@@ -442,17 +484,6 @@ function toggleForcedSubphaseDuration(subIdx, enabled) {
     saveEditorChanges(subIdx === currentSubphaseIndex);
 }
 
-function updateForcedSubphaseDuration(subIdx, value) {
-    const subphase = routine[currentPhaseIndex].subphases[subIdx];
-    subphase.forcedDuration = getDurationInSeconds(value, subphase.forcedDurationUnit);
-    saveEditorChanges(subIdx === currentSubphaseIndex);
-}
-
-function updateForcedSubphaseUnit(subIdx, unit) {
-    routine[currentPhaseIndex].subphases[subIdx].forcedDurationUnit = unit === 'min' ? 'min' : 'sec';
-    saveEditorChanges(false);
-}
-
 function addExercise(subIdx) {
     const subphase = routine[currentPhaseIndex].subphases[subIdx];
     subphase.exercises.push({ name: 'Nuevo ejercicio', duration: 0, included: false, unit: 'sec' });
@@ -530,18 +561,6 @@ function toggleExercise(phaseIdx, subIdx, exerciseIdx, included) {
     const exercise = routine[phaseIdx].subphases[subIdx].exercises[exerciseIdx];
     exercise.included = included;
     saveEditorChanges(subIdx === currentSubphaseIndex);
-}
-
-function updateExerciseDuration(subIdx, exerciseIdx, value) {
-    const subphase = routine[currentPhaseIndex].subphases[subIdx];
-    const exercise = subphase.exercises[exerciseIdx];
-    exercise.duration = getDurationInSeconds(value, exercise.unit);
-    saveEditorChanges(subIdx === currentSubphaseIndex);
-}
-
-function updateExerciseUnit(subIdx, exerciseIdx, unit) {
-    routine[currentPhaseIndex].subphases[subIdx].exercises[exerciseIdx].unit = unit === 'min' ? 'min' : 'sec';
-    saveEditorChanges(false);
 }
 
 function updateDisplays() {
