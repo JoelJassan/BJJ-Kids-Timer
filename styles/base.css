@@ -9,6 +9,7 @@ body {
     background-color: #1a1a2e;
     color: #ffffff;
     height: 100vh;
+    height: 100dvh;
     display: flex;
     overflow: hidden;
 }
