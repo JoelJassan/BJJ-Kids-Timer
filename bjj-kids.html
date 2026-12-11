@@ -12,22 +12,6 @@
     <!-- PANEL IZQUIERDO: TEMPORIZADOR Y CONTROL -->
     <div class="left-panel">
         <div class="phase-header">
-            <div class="routine-toolbar">
-                <label class="btn-import" for="routine-file-input" aria-label="Cargar rutina TXT"
-                       title="Cargar rutina TXT">
-                    <svg aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M4 17v3h16v-3M12 16V4m-5 5 5-5 5 5"></path>
-                    </svg>
-                </label>
-                <input id="routine-file-input" class="routine-file-input" type="file"
-                       accept=".txt,text/plain" aria-label="Seleccionar archivo TXT de rutina">
-                <button class="btn-export" type="button" onclick="exportRoutine()"
-                        aria-label="Descargar rutina TXT" title="Descargar rutina TXT">
-                    <svg aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M4 17v3h16v-3M12 4v12m-5-5 5 5 5-5"></path>
-                    </svg>
-                </button>
-            </div>
             <input class="phase-title-input" id="phase-title" aria-label="Nombre del bloque"
                    oninput="updatePhaseName(this.value)" onchange="finalizePhaseName(this)">
             <div class="phase-navigation-buttons">
@@ -97,8 +81,26 @@
                 </div>
             </fieldset>
 
-            <!-- BOTÓN DE REINICIO QUE ABARCA TODO EL ANCHO -->
-            <button id="btn-reset" class="btn-reset-style" onclick="handleResetClick()">REINICIAR</button>
+            <!-- REINICIO Y ACCIONES DE RUTINA -->
+            <div class="reset-routine-actions">
+                <button id="btn-reset" class="btn-reset-style" onclick="handleResetClick()">REINICIAR</button>
+                <div class="routine-toolbar">
+                    <label class="btn-import" for="routine-file-input" aria-label="Cargar rutina TXT"
+                           title="Cargar rutina TXT">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M4 17v3h16v-3M12 16V4m-5 5 5-5 5 5"></path>
+                        </svg>
+                    </label>
+                    <input id="routine-file-input" class="routine-file-input" type="file"
+                           accept=".txt,text/plain" aria-label="Seleccionar archivo TXT de rutina">
+                    <button class="btn-export" type="button" onclick="exportRoutine()"
+                            aria-label="Descargar rutina TXT" title="Descargar rutina TXT">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M4 17v3h16v-3M12 4v12m-5-5 5 5 5-5"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
