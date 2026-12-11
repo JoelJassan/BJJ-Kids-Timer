@@ -49,12 +49,4 @@
     .left-panel > * {
         flex-shrink: 0;
     }
-
-    .blocks-container {
-        flex: 1 0 180px;
-    }
-
-    .editor-actions {
-        flex-shrink: 0;
-    }
 }
