@@ -267,7 +267,6 @@ function updatePhaseName(newName) {
     if (!phase) return;
     phase.title = newName;
     phase.section = newName;
-    document.getElementById('section-badge').innerText = newName;
     saveToLocalStorage();
 }
 

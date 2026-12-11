@@ -143,6 +143,36 @@
     line-height: 1.2;
 }
 
+.automation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 12px 10px;
+    border: 1px solid rgba(0, 255, 245, 0.16);
+    border-radius: 12px;
+    background: rgba(15, 52, 96, 0.72);
+}
+
+.automation-options legend {
+    padding: 0 6px;
+    color: #9fb3d1;
+    font-size: 0.72rem;
+    font-weight: bold;
+}
+
+.automation-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+
+.automation-checkboxes .checkbox-wrapper {
+    margin-top: 0;
+    padding: 2px 0;
+}
+
 @media (max-height: 700px) {
     .controls-container,
     .navigation-groups {
@@ -162,6 +192,11 @@
 
     .checkbox-wrapper label {
         font-size: calc(0.75rem - 2pt);
+    }
+
+    .automation-options {
+        gap: 3px;
+        padding: 4px 8px 6px;
     }
 
     .btn-reset-style {

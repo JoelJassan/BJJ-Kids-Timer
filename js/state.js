@@ -168,7 +168,6 @@ function calculateRemainingClassTime() {
 
 function loadCurrentState() {
     if (currentPhaseIndex >= routine.length) {
-        document.getElementById('section-badge').innerText = "Fin";
         document.getElementById('main-activity').innerText = "¡Clase Finalizada!";
         document.getElementById('main-activity').classList.remove('description-activity');
         document.getElementById('total-timer').innerText = "00:00";
@@ -185,7 +184,6 @@ function loadCurrentState() {
     const phase = routine[currentPhaseIndex];
     phase.subphases.forEach(updateSubphaseDuration);
 
-    document.getElementById('section-badge').innerText = phase.title;
     document.getElementById('phase-title').value = phase.title;
 
     if (phase.subphases.length === 0) {

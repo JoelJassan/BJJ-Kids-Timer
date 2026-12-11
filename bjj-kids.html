@@ -11,7 +11,20 @@
 <body>
     <!-- PANEL IZQUIERDO: TEMPORIZADOR Y CONTROL -->
     <div class="left-panel">
-        <div class="section-badge" id="section-badge">Sección</div>
+        <div class="phase-header">
+            <input class="phase-title-input" id="phase-title" aria-label="Nombre del bloque"
+                   oninput="updatePhaseName(this.value)" onchange="finalizePhaseName(this)">
+            <div class="phase-navigation-buttons">
+                <button id="btn-prev-phase" type="button" onclick="manualPrevPhase()">
+                    <span>ANTERIOR</span>
+                    <span class="phase-navigation-arrow phase-navigation-arrow-up" aria-hidden="true">&lt;</span>
+                </button>
+                <button id="btn-next-phase" type="button" onclick="manualNextPhase()">
+                    <span>SIGUIENTE</span>
+                    <span class="phase-navigation-arrow phase-navigation-arrow-down" aria-hidden="true">&lt;</span>
+                </button>
+            </div>
+        </div>
         <div class="main-activity" id="main-activity">Actividad</div>
 
         <!-- REJILLA DE TEMPORIZADORES Y BOTONES PRINCIPALES -->
@@ -39,20 +52,19 @@
         <!-- CONTROLES Y NAVEGACIÓN ORGANIZADOS POR PARES -->
         <div class="controls-container">
             <div class="navigation-groups">
-                <!-- GRUPO DE BLOQUES -->
                 <div class="control-group">
-                    <button id="btn-next-phase" onclick="manualNextPhase()">BLOQUE SIGUIENTE</button>
-                    <button id="btn-prev-phase" onclick="manualPrevPhase()">BLOQUE ANTERIOR</button>
+                    <button id="btn-next-subphase" onclick="manualNextSubphase()">SUBBLOQUE SIGUIENTE</button>
+                    <button id="btn-prev-subphase" onclick="manualPrevSubphase()">SUBBLOQUE ANTERIOR</button>
+                </div>
+            </div>
+
+            <fieldset class="automation-options">
+                <legend>Automatización</legend>
+                <div class="automation-checkboxes">
                     <div class="checkbox-wrapper">
                         <input type="checkbox" id="chk-auto-phase">
                         <label for="chk-auto-phase">BLOQUE AUTOMÁTICO</label>
                     </div>
-                </div>
-
-                <!-- GRUPO DE SUBBLOQUES -->
-                <div class="control-group">
-                    <button id="btn-next-subphase" onclick="manualNextSubphase()">SUBBLOQUE SIGUIENTE</button>
-                    <button id="btn-prev-subphase" onclick="manualPrevSubphase()">SUBBLOQUE ANTERIOR</button>
                     <div class="checkbox-wrapper">
                         <input type="checkbox" id="chk-auto-subphase" checked>
                         <label for="chk-auto-subphase">SUBBLOQUE AUTOMÁTICO</label>
@@ -62,7 +74,7 @@
                         <label for="chk-exercise-beep">PITIDO POR EJERCICIO</label>
                     </div>
                 </div>
-            </div>
+            </fieldset>
 
             <!-- BOTÓN DE REINICIO QUE ABARCA TODO EL ANCHO -->
             <button id="btn-reset" class="btn-reset-style" onclick="handleResetClick()">REINICIAR</button>
@@ -72,8 +84,6 @@
     <!-- PANEL DERECHO: DETALLES DEL BLOQUE -->
     <div class="right-panel">
         <div class="editor-toolbar">
-            <input class="phase-title-input" id="phase-title" aria-label="Nombre del bloque"
-                   oninput="updatePhaseName(this.value)" onchange="finalizePhaseName(this)">
             <label class="btn-import" for="routine-file-input" aria-label="Cargar rutina TXT"
                    title="Cargar rutina TXT">
                 <svg aria-hidden="true" viewBox="0 0 24 24">

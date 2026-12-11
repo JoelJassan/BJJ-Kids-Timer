@@ -9,19 +9,66 @@
 .phase-title-input {
     flex: 1;
     min-width: 0;
-    font-size: 2rem;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 255, 245, 0.35);
+    border-radius: 12px;
+    font-size: calc(1.8rem - 2pt);
     color: #00fff5;
-    background: transparent;
+    background: rgba(0, 255, 245, 0.08);
     font-family: inherit;
     font-weight: bold;
-    border: 0;
-    border-bottom: 2px solid #16213e;
-    padding-bottom: 10px;
+    text-align: left;
 }
 
 .phase-title-input:focus {
-    outline: none;
-    border-bottom-color: #00fff5;
+    outline: 2px solid rgba(0, 255, 245, 0.35);
+    outline-offset: 2px;
+}
+
+.phase-navigation-buttons {
+    display: flex;
+    flex: 0 0 96px;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.phase-navigation-buttons button {
+    display: flex;
+    width: 100%;
+    min-height: 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#btn-prev-phase.btn-prev-active {
+    background-color: #00fff5 !important;
+    color: #1a1a2e !important;
+}
+
+#btn-prev-phase.btn-prev-active:hover {
+    background-color: #70ffff !important;
+    transform: translateY(-2px);
+}
+
+.phase-navigation-arrow {
+    display: inline-block;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.phase-navigation-arrow-up {
+    transform: rotate(90deg);
+}
+
+.phase-navigation-arrow-down {
+    transform: rotate(-90deg);
 }
 
 .btn-export,
