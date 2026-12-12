@@ -30,6 +30,7 @@ Luego visita `http://localhost:8000/bjj-kids.html`.
 | **PAUSA** | Detiene temporalmente el temporizador. |
 | **REINICIAR** | Reinicia la rutina tras confirmar la acción. |
 | **ANTERIOR / SIGUIENTE** | Cambia de bloque o subbloque, según el grupo de botones. |
+| **Tema** | Alterna entre el tema claro y el tema oscuro; la selección se guarda en este navegador. |
 
 ### Automatización
 
