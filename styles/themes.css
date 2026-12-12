@@ -1,0 +1,555 @@
+.theme-toggle {
+    display: flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(0, 255, 245, 0.35);
+    border-radius: 10px;
+    background: #24395c;
+    color: #00fff5;
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+    background: #315078;
+    transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #00fff5;
+    outline-offset: 3px;
+}
+
+body[data-theme="dark"] {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+}
+
+body[data-theme="dark"] .left-panel {
+    background: linear-gradient(155deg, #252526, #1e1e1e);
+    border-right-color: #3c3c3c;
+}
+
+body[data-theme="dark"] .right-panel {
+    background-color: #1e1e1e;
+}
+
+body[data-theme="dark"] .theme-toggle,
+body[data-theme="dark"] .media-menu-toggle,
+body[data-theme="dark"] .media-menu-option,
+body[data-theme="dark"] .subphase-media-option,
+body[data-theme="dark"] .exercise-media-option,
+body[data-theme="dark"] .btn-import,
+body[data-theme="dark"] #btn-pause,
+body[data-theme="dark"] .btn-reset-style,
+body[data-theme="dark"] .phase-navigation-buttons button {
+    background-color: #333333;
+    border-color: #3c3c3c;
+    color: #d4d4d4;
+}
+
+body[data-theme="dark"] .theme-toggle,
+body[data-theme="dark"] .media-menu-toggle span:first-child,
+body[data-theme="dark"] .phase-title-input,
+body[data-theme="dark"] .subphase-timer,
+body[data-theme="dark"] .duration-time-separator {
+    color: #4db6ac;
+}
+
+body[data-theme="dark"] .theme-toggle:hover,
+body[data-theme="dark"] .media-menu-toggle:hover,
+body[data-theme="dark"] .media-menu-toggle[aria-expanded="true"],
+body[data-theme="dark"] .media-menu-option:hover:not(:disabled),
+body[data-theme="dark"] .subphase-media-option:hover,
+body[data-theme="dark"] .exercise-media-option:hover,
+body[data-theme="dark"] .btn-import:hover,
+body[data-theme="dark"] .btn-reset-style:hover {
+    background-color: #3e3e42 !important;
+}
+
+body[data-theme="dark"] .theme-toggle:focus-visible,
+body[data-theme="dark"] .btn-export:focus-visible,
+body[data-theme="dark"] .btn-import:focus-visible {
+    outline-color: #4db6ac;
+}
+
+body[data-theme="dark"] .media-menu-panel,
+body[data-theme="dark"] .subphase-media-menu,
+body[data-theme="dark"] .exercise-media-menu {
+    background-color: #252526;
+    border-color: #3c3c3c;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+body[data-theme="dark"] .timers-wrapper,
+body[data-theme="dark"] .automation-options,
+body[data-theme="dark"] .reset-routine-actions {
+    background-color: #252526;
+    border-color: #3c3c3c;
+}
+
+body[data-theme="dark"] .timer-label,
+body[data-theme="dark"] .automation-options legend,
+body[data-theme="dark"] .subphase-drag-handle,
+body[data-theme="dark"] .exercise-drag-handle,
+body[data-theme="dark"] .duration-time-unit {
+    color: #9d9d9d;
+}
+
+body[data-theme="dark"] .timer-metric + .timer-metric,
+body[data-theme="dark"] .exercise-list {
+    border-color: #3c3c3c;
+}
+
+body[data-theme="dark"] .main-activity,
+body[data-theme="dark"] .class-timer-display,
+body[data-theme="dark"] .timer-display,
+body[data-theme="dark"] .checkbox-wrapper label,
+body[data-theme="dark"] .exercise-label,
+body[data-theme="dark"] .subphase-name-input {
+    color: #d4d4d4;
+}
+
+body[data-theme="dark"] .class-timer-display,
+body[data-theme="dark"] .subphase-timer {
+    text-shadow: none;
+}
+
+body[data-theme="dark"] .timer-main-controls button,
+body[data-theme="dark"] .btn-export,
+body[data-theme="dark"] .btn-add-subphase,
+body[data-theme="dark"] .btn-next-active,
+body[data-theme="dark"] #btn-prev-phase.btn-prev-active,
+body[data-theme="dark"] #btn-prev-subphase.btn-prev-active {
+    background-color: #087f8c !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .timer-main-controls button:hover:not(:disabled),
+body[data-theme="dark"] .btn-export:hover,
+body[data-theme="dark"] .btn-add-subphase:hover,
+body[data-theme="dark"] .btn-next-active:hover,
+body[data-theme="dark"] #btn-prev-phase.btn-prev-active:hover,
+body[data-theme="dark"] #btn-prev-subphase.btn-prev-active:hover {
+    background-color: #066b75 !important;
+}
+
+body[data-theme="dark"] .timer-main-controls button:disabled,
+body[data-theme="dark"] .btn-disabled,
+body[data-theme="dark"] .media-clear-button:disabled {
+    background-color: #2d2d30 !important;
+    color: #777777 !important;
+}
+
+body[data-theme="dark"] .btn-prev-active {
+    background-color: #c94f4f !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="dark"] .btn-prev-active:hover {
+    background-color: #a83e3e !important;
+}
+
+body[data-theme="dark"] .btn-reset-style {
+    background-color: #333333 !important;
+    border-color: #3c3c3c;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+body[data-theme="dark"] .automation-options legend {
+    color: #9d9d9d;
+}
+
+body[data-theme="dark"] .checkbox-wrapper input,
+body[data-theme="dark"] .forced-duration-toggle input {
+    accent-color: #087f8c;
+}
+
+body[data-theme="dark"] .activity-navigation .main-activity {
+    background: rgba(0, 0, 0, 0.16);
+    border-color: #3c3c3c;
+}
+
+body[data-theme="dark"] .phase-title-input {
+    background: #2d2d30;
+    border-color: #3c3c3c;
+}
+
+body[data-theme="dark"] .phase-title-input:focus {
+    outline-color: rgba(77, 182, 172, 0.4);
+}
+
+body[data-theme="dark"] .phase-navigation-buttons button {
+    border-color: #3c3c3c;
+}
+
+body[data-theme="dark"] .subphase-block {
+    background-color: #252526;
+    border-left-color: #5a5a5a;
+}
+
+body[data-theme="dark"] .subphase-block.active {
+    background-color: #2d2d30;
+    border-left-color: #087f8c;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+body[data-theme="dark"] .subphase-block.subphase-drop-target,
+body[data-theme="dark"] .subphase-drag-handle:focus-visible,
+body[data-theme="dark"] .exercise-drag-handle:focus-visible {
+    outline-color: #4db6ac;
+}
+
+body[data-theme="dark"] .subphase-drag-handle:hover,
+body[data-theme="dark"] .subphase-drag-handle:focus-visible,
+body[data-theme="dark"] .exercise-drag-handle:hover,
+body[data-theme="dark"] .exercise-drag-handle:focus-visible {
+    color: #4db6ac;
+    background: rgba(77, 182, 172, 0.1);
+}
+
+body[data-theme="dark"] .subphase-media-toggle,
+body[data-theme="dark"] .exercise-media-toggle {
+    background: rgba(77, 182, 172, 0.08);
+    border-color: rgba(77, 182, 172, 0.45);
+    color: #4db6ac;
+}
+
+body[data-theme="dark"] .subphase-media-toggle:hover,
+body[data-theme="dark"] .exercise-media-toggle:hover {
+    background: #087f8c;
+    color: #ffffff;
+}
+
+body[data-theme="dark"] .subphase-media-preview,
+body[data-theme="dark"] .exercise-media-preview {
+    background: #1e1e1e;
+}
+
+body[data-theme="dark"] .forced-duration-toggle,
+body[data-theme="dark"] .subphase-desc-input {
+    color: #cccccc;
+}
+
+body[data-theme="dark"] .subphase-total-time {
+    background: rgba(255, 255, 255, 0.1);
+    color: #4db6ac;
+}
+
+body[data-theme="dark"] .exercise-item {
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+body[data-theme="dark"] .exercise-name-input {
+    color: #d4d4d4;
+    border-bottom-color: rgba(77, 182, 172, 0.4);
+}
+
+body[data-theme="dark"] .exercise-name-input:focus,
+body[data-theme="dark"] .subphase-name-input:focus {
+    border-bottom-color: #4db6ac;
+}
+
+body[data-theme="dark"] .empty-exercises {
+    color: #9d9d9d;
+}
+
+body[data-theme="dark"] .exercise-drop-target {
+    border-color: #4db6ac;
+    box-shadow: inset 0 0 0 1px rgba(77, 182, 172, 0.35);
+}
+
+body[data-theme="dark"] .duration-time-part {
+    background-color: #1e1e1e;
+    color: #4db6ac;
+    border-color: #4db6ac;
+}
+
+body[data-theme="dark"] .duration-time-part:focus {
+    box-shadow: 0 0 5px rgba(77, 182, 172, 0.5);
+}
+
+body[data-theme="dark"] .subphase-desc-input:focus {
+    background: rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body[data-theme="light"] {
+    background-color: #f3f6fb;
+    color: #1d2939;
+}
+
+body[data-theme="light"] .left-panel {
+    background: linear-gradient(155deg, #ffffff, #eaf0f7);
+    border-right-color: #c8d5e3;
+}
+
+body[data-theme="light"] .right-panel {
+    background-color: #e5ecf4;
+}
+
+body[data-theme="light"] .theme-toggle,
+body[data-theme="light"] .media-menu-toggle,
+body[data-theme="light"] .media-menu-option,
+body[data-theme="light"] .subphase-media-option,
+body[data-theme="light"] .exercise-media-option,
+body[data-theme="light"] .btn-import {
+    background-color: #e1eaf3;
+    border-color: #c4d2e0;
+    color: #24364b;
+}
+
+body[data-theme="light"] .theme-toggle {
+    color: #087f8c;
+}
+
+body[data-theme="light"] .theme-toggle:hover,
+body[data-theme="light"] .media-menu-toggle:hover,
+body[data-theme="light"] .media-menu-toggle[aria-expanded="true"],
+body[data-theme="light"] .media-menu-option:hover:not(:disabled),
+body[data-theme="light"] .subphase-media-option:hover,
+body[data-theme="light"] .exercise-media-option:hover,
+body[data-theme="light"] .btn-import:hover {
+    background-color: #d1e2ee;
+}
+
+body[data-theme="light"] .theme-toggle:focus-visible {
+    outline-color: #087f8c;
+}
+
+body[data-theme="light"] .media-menu-toggle span:first-child,
+body[data-theme="light"] .phase-title-input,
+body[data-theme="light"] .subphase-timer,
+body[data-theme="light"] .duration-time-separator {
+    color: #087f8c;
+}
+
+body[data-theme="light"] .media-menu-panel,
+body[data-theme="light"] .subphase-media-menu,
+body[data-theme="light"] .exercise-media-menu {
+    background: #ffffff;
+    border-color: #c4d2e0;
+    box-shadow: 0 10px 24px rgba(29, 41, 57, 0.18);
+}
+
+body[data-theme="light"] .timers-wrapper,
+body[data-theme="light"] .automation-options,
+body[data-theme="light"] .reset-routine-actions {
+    background-color: #ffffff;
+    border-color: #ccd8e4;
+}
+
+body[data-theme="light"] .timer-label,
+body[data-theme="light"] .automation-options legend,
+body[data-theme="light"] .subphase-drag-handle,
+body[data-theme="light"] .exercise-drag-handle {
+    color: #60738a;
+}
+
+body[data-theme="light"] .timer-metric + .timer-metric,
+body[data-theme="light"] .exercise-list {
+    border-color: #e0e7ef;
+}
+
+body[data-theme="light"] .main-activity,
+body[data-theme="light"] .class-timer-display,
+body[data-theme="light"] .timer-display,
+body[data-theme="light"] .checkbox-wrapper label,
+body[data-theme="light"] .exercise-label,
+body[data-theme="light"] .subphase-name-input {
+    color: #1d2939;
+}
+
+body[data-theme="light"] .class-timer-display,
+body[data-theme="light"] .subphase-timer {
+    text-shadow: none;
+}
+
+body[data-theme="light"] .timer-main-controls button,
+body[data-theme="light"] .btn-export,
+body[data-theme="light"] .btn-add-subphase,
+body[data-theme="light"] .btn-next-active,
+body[data-theme="light"] #btn-prev-phase.btn-prev-active,
+body[data-theme="light"] #btn-prev-subphase.btn-prev-active {
+    background-color: #087f8c !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="light"] .timer-main-controls button:hover:not(:disabled),
+body[data-theme="light"] .btn-export:hover,
+body[data-theme="light"] .btn-add-subphase:hover,
+body[data-theme="light"] .btn-next-active:hover,
+body[data-theme="light"] #btn-prev-phase.btn-prev-active:hover,
+body[data-theme="light"] #btn-prev-subphase.btn-prev-active:hover {
+    background-color: #066b75 !important;
+}
+
+body[data-theme="light"] #btn-pause,
+body[data-theme="light"] .btn-reset-style,
+body[data-theme="light"] .phase-navigation-buttons button,
+body[data-theme="light"] .media-menu-option,
+body[data-theme="light"] .subphase-media-option,
+body[data-theme="light"] .exercise-media-option {
+    background-color: #e1eaf3;
+    color: #24364b;
+}
+
+body[data-theme="light"] .btn-reset-style:hover {
+    background-color: #d1e2ee !important;
+}
+
+body[data-theme="light"] .timer-main-controls button:disabled,
+body[data-theme="light"] .btn-disabled,
+body[data-theme="light"] .media-clear-button:disabled {
+    background-color: #e5eaf0 !important;
+    color: #8795a5 !important;
+}
+
+body[data-theme="light"] .btn-prev-active {
+    background-color: #d95757 !important;
+    color: #ffffff !important;
+}
+
+body[data-theme="light"] .btn-prev-active:hover {
+    background-color: #bf4545 !important;
+}
+
+body[data-theme="light"] .btn-reset-style {
+    border-color: #c4d2e0;
+    box-shadow: 0 2px 6px rgba(29, 41, 57, 0.12);
+}
+
+body[data-theme="light"] .automation-options legend {
+    color: #52657b;
+}
+
+body[data-theme="light"] .checkbox-wrapper input,
+body[data-theme="light"] .forced-duration-toggle input {
+    accent-color: #087f8c;
+}
+
+body[data-theme="light"] .activity-navigation .main-activity {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: #ccd8e4;
+}
+
+body[data-theme="light"] .phase-title-input {
+    background: #ffffff;
+    border-color: #a7c7ce;
+}
+
+body[data-theme="light"] .phase-title-input:focus {
+    outline-color: rgba(8, 127, 140, 0.35);
+}
+
+body[data-theme="light"] .phase-navigation-buttons button {
+    border-color: #c4d2e0;
+}
+
+body[data-theme="light"] .btn-export {
+    color: #ffffff;
+}
+
+body[data-theme="light"] .btn-export:focus-visible,
+body[data-theme="light"] .btn-import:focus-visible {
+    outline-color: #087f8c;
+}
+
+body[data-theme="light"] .subphase-block {
+    background-color: #dce5ef;
+    border-left-color: #9aaabc;
+}
+
+body[data-theme="light"] .subphase-block.active {
+    background-color: #ffffff;
+    border-left-color: #087f8c;
+    box-shadow: 0 4px 15px rgba(29, 41, 57, 0.14);
+}
+
+body[data-theme="light"] .subphase-block.subphase-drop-target,
+body[data-theme="light"] .subphase-drag-handle:focus-visible,
+body[data-theme="light"] .exercise-drag-handle:focus-visible {
+    outline-color: #087f8c;
+}
+
+body[data-theme="light"] .subphase-drag-handle:hover,
+body[data-theme="light"] .subphase-drag-handle:focus-visible,
+body[data-theme="light"] .exercise-drag-handle:hover,
+body[data-theme="light"] .exercise-drag-handle:focus-visible {
+    color: #087f8c;
+    background: rgba(8, 127, 140, 0.1);
+}
+
+body[data-theme="light"] .subphase-media-toggle,
+body[data-theme="light"] .exercise-media-toggle {
+    background: rgba(8, 127, 140, 0.08);
+    border-color: rgba(8, 127, 140, 0.45);
+    color: #087f8c;
+}
+
+body[data-theme="light"] .subphase-media-toggle:hover,
+body[data-theme="light"] .exercise-media-toggle:hover {
+    background: #087f8c;
+    color: #ffffff;
+}
+
+body[data-theme="light"] .subphase-media-preview,
+body[data-theme="light"] .exercise-media-preview {
+    background: #e5ecf4;
+}
+
+body[data-theme="light"] .forced-duration-toggle,
+body[data-theme="light"] .subphase-desc-input,
+body[data-theme="light"] .duration-time-unit {
+    color: #52657b;
+}
+
+body[data-theme="light"] .subphase-total-time {
+    background: #e7eef5;
+    color: #087f8c;
+}
+
+body[data-theme="light"] .exercise-item {
+    background-color: #f1f5f9;
+}
+
+body[data-theme="light"] .exercise-name-input {
+    color: #1d2939;
+    border-bottom-color: rgba(8, 127, 140, 0.4);
+}
+
+body[data-theme="light"] .exercise-name-input:focus,
+body[data-theme="light"] .subphase-name-input:focus {
+    border-bottom-color: #087f8c;
+}
+
+body[data-theme="light"] .empty-exercises {
+    color: #60738a;
+}
+
+body[data-theme="light"] .exercise-drop-target {
+    border-color: #087f8c;
+    box-shadow: inset 0 0 0 1px rgba(8, 127, 140, 0.3);
+}
+
+body[data-theme="light"] .duration-time-part {
+    background-color: #ffffff;
+    color: #087f8c;
+    border-color: #8bb9c0;
+}
+
+body[data-theme="light"] .duration-time-part:focus {
+    box-shadow: 0 0 5px rgba(8, 127, 140, 0.35);
+}
+
+body[data-theme="light"] .subphase-desc-input:focus {
+    background: rgba(29, 41, 57, 0.04);
+    border-color: rgba(29, 41, 57, 0.2);
+}

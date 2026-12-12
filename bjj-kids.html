@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styles/main.css">
 </head>
 
-<body>
+<body data-theme="dark">
     <!-- PANEL IZQUIERDO: TEMPORIZADOR Y CONTROL -->
     <div class="left-panel">
         <div class="phase-header">
@@ -99,6 +99,10 @@
                             <path d="M4 17v3h16v-3M12 4v12m-5-5 5 5 5-5"></path>
                         </svg>
                     </button>
+                    <button id="btn-theme" class="theme-toggle" type="button" aria-label="Cambiar a tema claro"
+                            title="Cambiar a tema claro">
+                        <span id="theme-icon" aria-hidden="true">☀</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -117,6 +121,7 @@
     <script src="js/editor.js"></script>
     <script src="js/media.js"></script>
     <script src="js/timer.js"></script>
+    <script src="js/theme.js"></script>
 </body>
 
 </html>
